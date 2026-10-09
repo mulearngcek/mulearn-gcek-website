@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
-import { MuLearn } from "@/components/brand/MuLearn";
 import { Container } from "@/components/ui/Container";
 import { links, navItems, siteConfig } from "@/content/site";
 
@@ -9,89 +8,24 @@ const connectLinks = [
   links.email ? { label: "Email", href: `mailto:${links.email}` } : null,
   links.instagram ? { label: "Instagram", href: links.instagram } : null,
   links.linkedin ? { label: "LinkedIn", href: links.linkedin } : null,
-  links.community || links.joinUrl
-    ? { label: "Community", href: links.community || links.joinUrl }
-    : null,
+  links.community || links.joinUrl ? { label: "Community", href: links.community || links.joinUrl } : null,
   { label: "μLearn.org", href: links.mulearn },
 ].filter((item): item is { label: string; href: string } => item !== null);
 
 export function Footer() {
-  const year = new Date().getFullYear();
-
   return (
-    <footer className="border-t border-ink/5 bg-paper-warm">
+    <footer className="border-t border-ink/25 bg-paper-warm">
       <Container>
-        <div className="grid gap-12 py-16 md:grid-cols-[1.5fr_1fr_1fr] md:gap-10">
-          <div className="space-y-4">
-            <Logo />
-            <p className="max-w-xs text-sm leading-relaxed text-ink-soft">
-              {siteConfig.description}
-            </p>
-            <p className="text-xs text-ink-muted">
-              Government College of Engineering, Kannur · Kerala
-            </p>
-          </div>
-
-          <nav aria-label="Footer">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-ink">
-              Pages
-            </h2>
-            <ul className="mt-4 space-y-2">
-              {navItems.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="inline-block text-sm text-ink-soft transition-colors duration-150 hover:text-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div>
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-ink">
-              Connect
-            </h2>
-            <ul className="mt-4 space-y-2">
-              {connectLinks.map((item) => {
-                const external = item.href.startsWith("http");
-                return (
-                  <li key={item.label}>
-                    <a
-                      href={item.href}
-                      {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-                      className="group inline-flex items-center gap-1 text-sm text-ink-soft transition-colors duration-150 hover:text-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
-                    >
-                      {item.label}
-                      {external && (
-                        <ArrowUpRight
-                          className="size-3 opacity-0 transition-opacity duration-150 group-hover:opacity-100"
-                          aria-hidden="true"
-                        />
-                      )}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/20 py-5">
+          <p className="journal-kicker text-brand-700">μLearn GCEK / Learn. Build. Share.</p>
+          <a href="#main-content" className="journal-link inline-flex min-h-11 items-center gap-2 text-sm">Back to the page <ArrowUpRight className="size-4 -rotate-45" aria-hidden="true" /></a>
         </div>
-
-        <div className="flex flex-col gap-2 border-t border-ink/10 py-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-ink-muted" suppressHydrationWarning>
-            © {year} {siteConfig.name}
-          </p>
-          <a
-            href={links.mulearn}
-            target="_blank"
-            rel="noreferrer"
-            className="text-xs text-ink-muted transition-colors duration-150 hover:text-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
-          >
-            Part of the <MuLearn /> network ↗
-          </a>
+        <div className="grid gap-10 py-12 md:grid-cols-[1.5fr_1fr_1fr] md:gap-16 sm:py-16">
+          <div><Logo /><p className="mt-6 max-w-sm text-sm leading-relaxed text-ink-soft">A campus chapter. A shared workbench.<br />A community learning by doing.</p><p className="journal-kicker mt-6 max-w-xs text-ink-soft">{siteConfig.college}<br />Kerala, India</p></div>
+          <nav aria-label="Footer"><h2 className="journal-kicker text-brand-700">Explore the chapter</h2><ul className="mt-4 grid grid-cols-2 gap-x-4 md:grid-cols-1">{navItems.map(item => <li key={item.href}><Link href={item.href} className="journal-link inline-flex min-h-11 items-center text-sm">{item.label}</Link></li>)}</ul></nav>
+          <div><h2 className="journal-kicker text-brand-700">Beyond campus</h2><ul className="mt-4">{connectLinks.map(item => <li key={item.label}><a href={item.href} {...(item.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className="journal-link inline-flex min-h-11 items-center gap-3 text-sm">{item.label}<ArrowUpRight className="size-4" aria-hidden="true" /></a></li>)}</ul><p className="mt-5 max-w-xs text-sm leading-relaxed text-ink-soft">Part of the wider μLearn peer-learning ecosystem.</p></div>
         </div>
+        <div className="flex flex-wrap justify-between gap-4 border-t border-ink/25 py-6"><p className="journal-kicker text-ink-soft">© {new Date().getFullYear()} {siteConfig.name}</p><p className="journal-kicker text-ink-soft">Always learning. Always in good company.</p></div>
       </Container>
     </footer>
   );

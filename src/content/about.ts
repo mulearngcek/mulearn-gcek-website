@@ -23,7 +23,24 @@ export interface Credit {
 
 export const aboutCopy = {
   kicker: "01 / About the chapter",
-  title: "Learning is better in good company.",
+  title: {
+    lead: "Learning is better",
+    emphasis: "in good company.",
+  },
+  illustrationCaption: "In circles, not in silos.",
+  illustrationLabels: ["Learn", "Build", "Share"],
+  storyKicker: "01 / Our story",
+  storyTitle: "One movement. Our own campus.",
+  storyNote: "Beyond the syllabus",
+  methodKicker: "02 / The method",
+  methodNote: "A practice worth repeating",
+  glossaryKicker: "03 / Field guide",
+  glossaryNote: "Keep these words handy.",
+  whyKicker: "04 / Your next step",
+  joinLabel: "Get involved",
+  contactLabel: "Find your starting point",
+  teamLabel: "Meet the people behind the chapter",
+  closingNote: "Learn. Build. Share.",
   introduction: "μLearn GCEK is a student-run learning community at Government College of Engineering, Kannur. A place to ask questions, try things, and build alongside your peers.",
   methodTitle: "A little less watching. A lot more doing.",
   methodDescription: "Peer learning is a practice, not a one-off session. Start with something you want to learn, then keep the loop going.",
@@ -32,6 +49,13 @@ export const aboutCopy = {
   whyTitle: "Bring your curiosity. Find your people.",
   whyDescription: "You do not need a finished portfolio to begin. You need a willingness to learn and share.",
 } as const;
+
+export const aboutNavigation = [
+  { href: "#story", label: "Our story" },
+  { href: "#method", label: "The method" },
+  { href: "#vocabulary", label: "Field guide" },
+  { href: "#next-step", label: "Get involved" },
+] as const;
 
 export const storySections: StorySection[] = [
   {

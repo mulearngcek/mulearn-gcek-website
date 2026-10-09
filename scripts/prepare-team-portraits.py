@@ -30,3 +30,13 @@ for suffix, slug, bounds in CROPS:
     image = Image.open(source).convert('RGB').crop(bounds)
     image.save(DEST / f'{slug}.webp', quality=88, method=6)
     print(slug, image.size)
+
+# The original artwork is also the chapter's first verified visual-archive entry.
+POSTERS = {'37': 'leadership', '39': 'creative-media', '39 (1)': 'design-content',
+           '38 (1)': 'interest-groups-one', '38': 'interest-groups-two'}
+GALLERY = Path('public/images/gallery/posters')
+GALLERY.mkdir(parents=True, exist_ok=True)
+for suffix, title in POSTERS.items():
+    source = SOURCE / f'WhatsApp Image 2026-08-22 at 14.56.{suffix}.jpeg'
+    Image.open(source).convert('RGB').save(
+        GALLERY / f'execom-2026-{title}.webp', quality=85, method=6)

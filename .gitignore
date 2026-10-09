@@ -44,6 +44,11 @@ jspm_packages/
 # Snowpack dependency directory (https://snowpack.dev/)
 web_modules/
 
+# Local browser audit screenshots, profiles, reports, and downloads
+.redesign-tools/
+__pycache__/
+*.pyc
+
 # TypeScript cache
 *.tsbuildinfo
 

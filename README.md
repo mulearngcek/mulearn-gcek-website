@@ -154,6 +154,19 @@ http://localhost:3000
 | `npm run build` | Create production build  |
 | `npm run start` | Start production server  |
 | `npm run lint`  | Run ESLint               |
+| `npm run audit:design` | Run responsive browser and keyboard checks |
+
+---
+
+## Browser design audit
+
+After `npm run build`, run `npm run audit:design`. The audit starts a temporary local production preview, checks all six pages at eight widths (320–1920px), and saves desktop/mobile screenshots and a JSON report to `.redesign-tools/audit/` (ignored by Git).
+
+It checks horizontal overflow, image loading, heading structure, duplicate IDs, internal routes and section anchors, menu and gallery keyboard interaction, focus containment/restoration, desktop menu resize, disclosures, reduced motion, and browser errors. It is a regression aid, not a replacement for a full accessibility audit or human visual review.
+
+Requirements: Python 3, Chrome/Chromium, and the Python `websocket-client` package. Install the audit-only package with `python3 -m pip install websocket-client` in your Python environment; this does not add a website runtime dependency. Specify another browser with `npm run audit:design -- --chrome /path/to/chromium`, or check an existing local preview with `--url http://127.0.0.1:3000`.
+
+The browser uses a temporary profile and exits with the preview when the audit finishes. `--no-sandbox` is used for automation compatibility: run the audit only against this trusted local site, never as root or against untrusted URLs. A failed check exits nonzero and writes `failure.json`; successful checks write `results.json`.
 
 ---
 

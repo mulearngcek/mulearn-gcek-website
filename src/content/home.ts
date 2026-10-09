@@ -27,6 +27,7 @@ export interface Stat {
 export const heroContent = {
   eyebrow: "Government College of Engineering, Kannur",
   titleLines: ["Curiosity", "loves", "company."],
+  portraitNames: ["Karthik S", "Devika Krishnan KV", "Anandhu O P"],
   description:
     "The μLearn campus chapter at GCE Kannur. A place to ask your first question, find your people, and turn what you’re learning into something you can build.",
 } as const;

@@ -1,10 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { galleryCategories, type GalleryItem } from "@/content/gallery";
-import { trapTabKey } from "@/lib/focus-trap";
 
 type LightboxProps = {
   items: GalleryItem[];
@@ -14,132 +13,58 @@ type LightboxProps = {
 };
 
 export function Lightbox({ items, index, onClose, onNavigate }: LightboxProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const item = items[index];
   const total = items.length;
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const rootRef = useRef<HTMLDivElement>(null);
 
-  const goPrev = useCallback(() => {
-    onNavigate((index - 1 + total) % total);
-  }, [index, total, onNavigate]);
-
-  const goNext = useCallback(() => {
-    onNavigate((index + 1) % total);
-  }, [index, total, onNavigate]);
-
-  // Keyboard navigation + focus trap, scroll lock, initial focus, focus restore
+  // Native modality isolates background content; this lifecycle stays stable while browsing.
   useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
     const trigger = document.activeElement as HTMLElement | null;
-
+    const previousOverflow = document.body.style.overflow;
+    dialog.showModal();
     document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-      if (event.key === "ArrowLeft") goPrev();
-      if (event.key === "ArrowRight") goNext();
-      if (rootRef.current) trapTabKey(rootRef.current, event);
-    };
-    document.addEventListener("keydown", onKeyDown);
-
     return () => {
-      document.body.style.overflow = "";
-      document.removeEventListener("keydown", onKeyDown);
-      trigger?.focus();
+      dialog.close();
+      document.body.style.overflow = previousOverflow;
+      if (trigger?.isConnected) trigger.focus();
     };
-  }, [onClose, goPrev, goNext]);
+  }, []);
 
   if (!item) return null;
-
-  const categoryLabel =
-    galleryCategories.find((c) => c.id === item.category)?.label ?? item.category;
+  const previous = () => onNavigate((index - 1 + total) % total);
+  const next = () => onNavigate((index + 1) % total);
+  const category = galleryCategories.find((entry) => entry.id === item.category)?.label ?? item.category;
+  const controlClass = "inline-flex min-h-12 items-center justify-center gap-2 px-4 text-sm hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-brand-300 disabled:cursor-default disabled:opacity-40";
 
   return (
-    <div
-      ref={rootRef}
-      role="dialog"
-      aria-modal="true"
-      aria-label={`${item.caption || categoryLabel} — photograph ${index + 1} of ${total}`}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-      className="fixed inset-0 z-[70] flex flex-col bg-black/90 backdrop-blur-sm"
-    >
-      {/* Top bar */}
-      <div className="flex shrink-0 items-center justify-between px-4 py-3 sm:px-6">
-        <p className="text-sm text-white/70">
-          {index + 1} / {total}
-        </p>
-        <button
-          ref={closeRef}
-          type="button"
-          onClick={onClose}
-          aria-label="Close viewer"
-          className="inline-flex size-10 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-brand-300"
-        >
-          <X className="size-5" aria-hidden="true" />
-        </button>
-      </div>
-
-      {/* Image */}
-      <div className="relative min-h-0 flex-1 p-4 sm:p-8">
-        <Image
-          key={item.src}
-          src={`/images/gallery/${item.src}`}
-          alt={item.alt}
-          fill
-          sizes="100vw"
-          className="object-contain"
-          priority
-        />
-      </div>
-
-      {/* Caption + controls */}
-      <div className="shrink-0">
-        <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <p className="min-w-0 truncate text-sm text-white/85">
-            {item.caption ?? item.alt}
-          </p>
-          <p className="hidden shrink-0 text-xs text-white/50 sm:block">
-            {categoryLabel}
-            {item.date ? ` · ${item.date}` : ""}
-          </p>
+    <dialog ref={dialogRef} aria-label="Gallery image viewer" aria-describedby="lightbox-caption" onCancel={(event) => { event.preventDefault(); onClose(); }} onClick={(event) => { if (event.target === event.currentTarget) onClose(); }} onKeyDown={(event) => {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        if (total > 1) { if (event.key === "ArrowLeft") previous(); else next(); }
+      }
+    }} className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none border-0 bg-[#20211f] p-0 text-[#f6f5ef]">
+      <div className="pointer-events-none flex h-full flex-col">
+        <div className="pointer-events-auto flex shrink-0 items-center justify-between border-b border-white/20 px-4 sm:px-6">
+          <p className="font-mono text-xs">Visual archive / {index + 1} of {total}</p>
+          <button type="button" onClick={onClose} aria-label="Close viewer" className={controlClass}><span className="hidden sm:inline">Close</span><X className="size-5" aria-hidden="true" /></button>
         </div>
-        <div className="grid grid-cols-2 sm:hidden">
-          <button
-            type="button"
-            onClick={goPrev}
-            className="flex min-h-12 items-center justify-center gap-2 border-t border-white/10 py-3 text-sm font-medium text-white/70 transition-colors hover:text-white"
-          >
-            <ArrowLeft className="size-4" aria-hidden="true" /> Prev
-          </button>
-          <button
-            type="button"
-            onClick={goNext}
-            className="flex min-h-12 items-center justify-center gap-2 border-t border-l border-white/10 py-3 text-sm font-medium text-white/70 transition-colors hover:text-white"
-          >
-            Next <ArrowRight className="size-4" aria-hidden="true" />
-          </button>
+        <div className="pointer-events-auto relative mx-4 my-4 min-h-0 flex-1 sm:mx-8 sm:my-6">
+          <Image key={item.src} src={`/images/gallery/${item.src}`} alt={item.alt} fill sizes="100vw" className="object-contain" priority />
+        </div>
+        <div className="pointer-events-auto shrink-0 border-t border-white/20 px-4 py-4 sm:px-6">
+          <div id="lightbox-caption" aria-live="polite" aria-atomic="true">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-white/70">{category}{item.date ? ` / ${item.date}` : ""} / {index + 1} of {total}</p>
+            <p className="mt-2 max-h-24 overflow-y-auto text-sm leading-relaxed">{item.caption || item.alt}</p>
+          </div>
+        </div>
+        <div className="pointer-events-auto flex shrink-0 items-center justify-between border-t border-white/20 px-2 pb-[env(safe-area-inset-bottom)] sm:px-4">
+          <button type="button" onClick={previous} disabled={total < 2} aria-label="Previous image" className={controlClass}><ArrowLeft className="size-4" aria-hidden="true" />Previous</button>
+          <p className="hidden font-mono text-[11px] text-white/70 sm:block">← → Browse / Esc Close</p>
+          <button type="button" onClick={next} disabled={total < 2} aria-label="Next image" className={controlClass}>Next<ArrowRight className="size-4" aria-hidden="true" /></button>
         </div>
       </div>
-
-      {/* Desktop side arrows */}
-      <button
-        type="button"
-        onClick={goPrev}
-        aria-label="Previous photograph"
-        className="absolute left-4 top-1/2 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-brand-300 lg:inline-flex"
-      >
-        <ArrowLeft className="size-5" aria-hidden="true" />
-      </button>
-      <button
-        type="button"
-        onClick={goNext}
-        aria-label="Next photograph"
-        className="absolute right-4 top-1/2 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-brand-300 lg:inline-flex"
-      >
-        <ArrowRight className="size-5" aria-hidden="true" />
-      </button>
-    </div>
+    </dialog>
   );
 }

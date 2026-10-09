@@ -1,90 +1,42 @@
-import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { galleryItems } from "@/content/gallery";
+import { galleryCopy, galleryItems } from "@/content/gallery";
 
 export function GalleryPreview() {
-  const previewItems = galleryItems.slice(0, 6);
-  const hasPhotos = previewItems.length > 0;
-
+  const items = galleryItems.slice(0, 3);
   return (
-    <section aria-label="Gallery preview">
-      <Container className="py-20 sm:py-28">
-        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-          <Reveal>
-            <SectionHeading
-              kicker="Moments"
-              title="Glimpses of the community"
-              description="Workshops, sessions, and the small in-between moments that make this chapter feel alive."
-            />
-          </Reveal>
-          <Reveal delay={120}>
-            <Button variant="ghost" href="/gallery" className="shrink-0">
-              View gallery
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Button>
-          </Reveal>
+    <section aria-labelledby="gallery-preview-title" className="journal-section bg-paper text-ink">
+      <Container className="py-16 sm:py-24">
+        <div className="journal-rule border-t border-ink/30 pt-6">
+          <p className="journal-kicker font-mono text-xs uppercase tracking-widest text-brand-700">Gallery / The visual archive</p>
+          <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
+            <h2 id="gallery-preview-title" className="max-w-2xl font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">{galleryCopy.previewTitle}</h2>
+            <Button variant="ghost" href="/gallery" className="journal-link px-0 text-brand-700 decoration-brand-700">Open the archive <ArrowRight className="size-4" aria-hidden="true" /></Button>
+          </div>
         </div>
-
-        {hasPhotos ? (
-          <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3">
-            {previewItems.map((item, index) => (
-              <Reveal
-                key={item.src}
-                delay={index * 60}
-                className={index === 0 ? "col-span-2 row-span-2" : ""}
-              >
-                <figure className="group relative h-full min-h-40 overflow-hidden rounded-2xl bg-paper-soft">
-                  <Image
-                    src={`/images/gallery/${item.src}`}
-                    alt={item.alt}
-                    width={800}
-                    height={600}
-                    sizes={
-                      index === 0
-                        ? "(min-width: 640px) 66vw, 100vw"
-                        : "(min-width: 640px) 33vw, 50vw"
-                    }
-                    className="h-full w-full object-cover transition-transform duration-300 ease-out-soft group-hover:scale-[1.02] motion-reduce:transition-none"
-                  />
-                  {item.caption && (
-                    <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/50 to-transparent px-4 pt-10 pb-3">
-                      <p className="text-sm font-medium text-white">
-                        {item.caption}
-                      </p>
-                    </figcaption>
-                  )}
-                </figure>
-              </Reveal>
+        {items.length > 0 && <p className="mt-5 max-w-xl text-sm leading-relaxed text-ink-soft">{galleryCopy.archiveNote}</p>}
+        {items.length ? (
+          <div className="mt-10 grid items-start gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            {items.map((item, index) => (
+              <figure key={item.src} className={index === 0 ? "lg:col-span-2 lg:row-span-2" : ""}>
+                <Link href="/gallery" aria-label={`Open gallery: ${item.caption || item.alt}`} className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-700">
+                  <Image src={`/images/gallery/${item.src}`} alt={item.alt} width={item.width || 800} height={item.height || 600} sizes={index === 0 ? "(min-width: 1024px) 800px, (min-width: 640px) 50vw, 100vw" : "(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"} className="h-auto w-full" />
+                </Link>
+                <figcaption className="mt-3 border-t border-ink/20 pt-3 text-sm leading-relaxed">{item.caption || item.alt}</figcaption>
+              </figure>
             ))}
           </div>
         ) : (
-          <Reveal delay={150}>
-            <div className="relative mt-12 rounded-2xl border border-ink/5 bg-paper-soft px-6 py-20 text-center sm:py-28">
-              <div className="flex flex-col items-center gap-5">
-                <div
-                  aria-hidden="true"
-                  className="flex size-16 items-center justify-center rounded-2xl bg-brand-50 font-display text-2xl font-bold text-brand-600"
-                >
-                  μ
-                </div>
-                <h3 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
-                  Photo wall coming soon
-                </h3>
-                <p className="max-w-sm text-sm leading-relaxed text-ink-soft">
-                  Real photos from our workshops, sessions, and campus moments
-                  will be shared here soon.
-                </p>
-                <Button variant="secondary" href="/gallery" size="sm" className="mt-1">
-                  Open the gallery
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </Button>
-              </div>
+          <div className="mt-10 grid gap-5 border-t border-ink/20 py-8 md:grid-cols-[1fr_2fr] md:gap-16">
+            <p className="font-mono text-xs uppercase tracking-wider text-ink/70">No published photographs</p>
+            <div>
+              <p className="max-w-xl leading-relaxed text-ink/70">{galleryCopy.previewEmpty}</p>
+              <Link href="/contact#reach" className="journal-link mt-4 inline-block py-2 text-sm font-medium text-brand-700 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-brand-700">Have a chapter photograph? See contact channels →</Link>
             </div>
-          </Reveal>
+          </div>
         )}
       </Container>
     </section>
