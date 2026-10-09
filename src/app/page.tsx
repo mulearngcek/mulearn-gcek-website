@@ -12,9 +12,9 @@ export default function HomePage() {
       <Hero />
       <ValueProps />
       <WhatWeDo />
+      <TeamPreview />
       <EventsPreview />
       <GalleryPreview />
-      <TeamPreview />
       <JoinCTA />
     </>
   );

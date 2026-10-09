@@ -26,10 +26,9 @@ export interface Stat {
 
 export const heroContent = {
   eyebrow: "Government College of Engineering, Kannur",
-  // Primary headline — "together" words get gradient treatment in the Hero component.
-  titleLines: ["Learn together.", "Build together."],
+  titleLines: ["Curiosity", "loves", "company."],
   description:
-    "We are the campus chapter of μLearn at GCEK — a student community that learns by doing, shares what it knows, and builds things together.",
+    "The μLearn campus chapter at GCE Kannur. A place to ask your first question, find your people, and turn what you’re learning into something you can build.",
 } as const;
 
 export const valueProps: ValueProp[] = [

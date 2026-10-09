@@ -1,134 +1,60 @@
+import Image from "next/image";
+import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { Highlight } from "@/components/ui/Highlight";
-import { MuLearn } from "@/components/brand/MuLearn";
-import { Reveal } from "@/components/ui/Reveal";
-import { HeroIllustration } from "@/components/home/Illustrations";
 import { heroContent } from "@/content/home";
-import { externalAnchorProps, getJoinHref } from "@/lib/links";
-
-/** Tiny four-point sparkle used as a decorative accent. */
-function Sparkle({
-  className,
-  style,
-}: {
-  className?: string;
-  style?: React.CSSProperties;
-}) {
-  return (
-    <svg
-      viewBox="0 0 12 12"
-      aria-hidden="true"
-      className={className}
-      style={style}
-    >
-      <path
-        d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
+import { teamMembers } from "@/content/team";
 
 export function Hero() {
+  const people = [teamMembers[2], teamMembers[4], teamMembers[11]].filter(Boolean);
   return (
-    <section className="relative overflow-hidden">
-      {/* ---- Gradient canvas ---- */}
-      <div aria-hidden="true" className="absolute inset-0">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url(/assets/hero-background.webp)" }}
-        />
-        {/* Soft veil keeps copy readable while preserving the colour */}
-        <div className="absolute inset-0 bg-white/55" />
-        {/* Extra lift behind the text column, easing toward the illustration */}
-        <div className="absolute inset-0 bg-gradient-to-r from-white/80 via-white/35 to-white/0" />
-        {/* Fade into the page background below */}
-        <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-b from-transparent to-paper sm:h-48" />
-
-        {/* Barely-visible brand detail + sparkles */}
-        <span className="pointer-events-none absolute -top-8 right-[4%] select-none font-display text-[12rem] font-bold leading-none text-brand-700/[0.045] lg:text-[15rem]">
-          μ
-        </span>
-        <Sparkle className="absolute left-[44%] top-[10%] size-2.5 text-brand-400/70" />
-        <Sparkle className="absolute right-[34%] top-[46%] size-2 text-cyan-500/60" />
-        <Sparkle className="absolute bottom-[16%] left-[9%] size-3 text-pink-400/60" />
-      </div>
-
-      <Container className="relative pb-24 pt-14 sm:pb-28 sm:pt-20 lg:pt-24">
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          {/* ---- Text column ---- */}
-          <div className="max-w-xl">
-            <Reveal>
-              <p className="mb-5 text-sm font-medium text-brand-700">
-                {heroContent.eyebrow}
-              </p>
-            </Reveal>
-
-            <Reveal delay={60}>
-              <h1 className="font-display text-[clamp(2.4rem,5.5vw,4.2rem)] font-bold leading-[1.06] tracking-tight text-ink">
-                {heroContent.titleLines[0]}
-                <br />
-                <Highlight>{heroContent.titleLines[1]}</Highlight>
-              </h1>
-            </Reveal>
-
-            <Reveal delay={120}>
-              <p className="mt-6 max-w-lg text-lg leading-relaxed text-ink-soft">
-                {heroContent.description}
-              </p>
-            </Reveal>
-
-            <Reveal delay={180}>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Button
-                  size="lg"
-                  variant="accent"
-                  href={getJoinHref()}
-                  {...externalAnchorProps(getJoinHref())}
-                >
-                  Join <MuLearn />
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
-                </Button>
-                <Button size="lg" variant="secondary" href="#what-we-do">
-                  What we do
-                  <ArrowDown className="size-4" aria-hidden="true" />
-                </Button>
-              </div>
-            </Reveal>
-
-            <Reveal delay={240}>
-              <p className="mt-10 text-xs text-ink-muted">
-                Open to all departments · Free forever · Student-run
-              </p>
-            </Reveal>
-          </div>
-
-          {/* ---- Illustration column (desktop) ---- */}
-          <Reveal delay={100} className="hidden lg:block">
-            <div className="relative flex items-center justify-center py-4">
-              {/* Soft glow that ties the illustration into the canvas */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute size-[26rem] rounded-full bg-white/40 blur-3xl"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute left-1/2 top-1/2 size-80 -translate-x-[70%] -translate-y-1/2 rounded-full bg-brand-200/50 blur-3xl"
-              />
-
-              <HeroIllustration className="relative w-full max-w-lg drop-shadow-[0_24px_48px_rgba(76,29,149,0.10)]" />
-            </div>
-          </Reveal>
+    <section aria-labelledby="home-title">
+      <Container className="pb-10 pt-6 sm:pb-16 sm:pt-8">
+        <div className="flex flex-wrap justify-between gap-2 border-b border-ink/25 pb-4">
+          <p className="journal-kicker text-ink-soft">A campus community for the curious</p>
+          <p className="journal-kicker text-ink-soft">GCE Kannur / Kerala</p>
         </div>
-
-        {/* Mobile illustration — small enough to stay close to the CTAs */}
-        <Reveal delay={150} className="mt-10 lg:hidden">
-          <div className="flex items-center justify-center">
-            <HeroIllustration className="w-full max-w-[19rem] sm:max-w-[21rem]" />
+        <div className="grid gap-10 pt-10 sm:pt-14 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+          <div>
+            <h1 id="home-title" className="hero-headline">
+              {heroContent.titleLines[0]}<br />
+              {heroContent.titleLines[1]}<br />
+              <span className="text-brand-700">{heroContent.titleLines[2]}</span>
+            </h1>
+            <p className="mt-7 max-w-md text-base leading-relaxed text-ink-soft sm:text-lg">{heroContent.description}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Button href="/contact" size="lg">Find your starting point <ArrowUpRight className="size-4" aria-hidden="true" /></Button>
+              <a href="#what-we-do" className="journal-link inline-flex min-h-12 items-center gap-3 px-2 text-sm underline">Explore the chapter <ArrowDown className="size-4" aria-hidden="true" /></a>
+            </div>
           </div>
-        </Reveal>
+          <div className="self-end">
+            <div className="hero-specimen p-4 sm:p-6">
+              <div className="mb-5 flex items-center justify-between gap-4">
+                <p className="journal-kicker">People, not profiles.</p>
+                <span className="journal-kicker text-brand-700">Execom ’26</span>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                {people.map((person, i) => (
+                  <figure key={person.name} className={i === 0 ? "row-span-2" : ""}>
+                    <div className={`relative overflow-hidden bg-paper-soft ${i === 0 ? "h-full min-h-64" : "aspect-[5/4]"}`}>
+                      <Image src={`/images/team/portraits/${["karthik-s", "devika-krishnan-kv", "anandhu-o-p"][i]}.webp`} alt={person.name} fill sizes="(min-width: 1024px) 250px, 45vw" priority={i === 0} className="hero-portrait object-cover" style={{ objectPosition: i === 0 ? "50% 25%" : "50% 30%" }} />
+                    </div>
+                  </figure>
+                ))}
+              </div>
+              <div className="mt-5 flex items-end justify-between gap-5 border-t border-ink/25 pt-4">
+                <p className="max-w-48 text-sm leading-relaxed">Learning starts with a conversation.</p>
+                <Link href="/team" aria-label="Meet the Execom team" className="journal-link flex min-h-11 items-center gap-2 text-sm underline">Meet us <ArrowUpRight className="size-4" aria-hidden="true" /></Link>
+              </div>
+            </div>
+            <p className="journal-kicker mt-3 text-ink-soft">01 / Karthik S · Devika Krishnan KV · Anandhu O P</p>
+          </div>
+        </div>
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-y border-ink/25 py-4 sm:mt-16">
+          <p className="journal-kicker">μLearn GCEK / Learn. Build. Share.</p>
+          <Link href="/about" className="journal-link inline-flex min-h-8 items-center gap-2 text-sm">A little about us <ArrowUpRight className="size-4" aria-hidden="true" /></Link>
+        </div>
       </Container>
     </section>
   );
