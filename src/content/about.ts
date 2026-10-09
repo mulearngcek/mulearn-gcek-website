@@ -21,11 +21,23 @@ export interface Credit {
   name: string;
 }
 
+export const aboutCopy = {
+  kicker: "01 / About the chapter",
+  title: "Learning is better in good company.",
+  introduction: "μLearn GCEK is a student-run learning community at Government College of Engineering, Kannur. A place to ask questions, try things, and build alongside your peers.",
+  methodTitle: "A little less watching. A lot more doing.",
+  methodDescription: "Peer learning is a practice, not a one-off session. Start with something you want to learn, then keep the loop going.",
+  glossaryTitle: "A field guide to μLearn.",
+  glossaryDescription: "New to the community? Open a term to get your bearings.",
+  whyTitle: "Bring your curiosity. Find your people.",
+  whyDescription: "You do not need a finished portfolio to begin. You need a willingness to learn and share.",
+} as const;
+
 export const storySections: StorySection[] = [
   {
     heading: "What is μLearn?",
     paragraphs: [
-      "μLearn is an open, community-driven learning movement that began in Kerala and has grown into a network of thousands of students, mentors, and makers. Its premise is simple: people learn best together, in circles rather than in silos.",
+      "μLearn is an open, community-driven learning movement. Its premise is simple: people learn best together, in circles rather than in silos.",
       "Instead of passive courses, μLearn runs on learning circles, interest groups, structured roadmaps, and karma — a points system that turns effort into visible proof of work.",
     ],
   },
@@ -96,7 +108,7 @@ export const whyJoin: ExplainerStep[] = [
   {
     title: "You won't learn alone",
     description:
-      "Stuck at 11pm before a deadline? Someone in the community has been there and will help you through it.",
+      "Find peers to exchange questions, work through challenges, and share what you learn. Asking for help is part of the process.",
   },
   {
     title: "You'll build proof, not just notes",

@@ -1,149 +1,70 @@
 import type { Metadata } from "next";
-import { Calendar } from "lucide-react";
+import Link from "next/link";
 import { Container } from "@/components/ui/Container";
-import { MuLearn } from "@/components/brand/MuLearn";
-import { Reveal } from "@/components/ui/Reveal";
 import { EventCard } from "@/components/events/EventCard";
-import { events, type Event } from "@/content/events";
-import { JoinCTA } from "@/components/home/JoinCTA";
+import { events, eventsCopy } from "@/content/events";
 
 export const metadata: Metadata = {
   title: "Events",
-  description:
-    "Workshops, hackathons, meetups, and learning sessions at μLearn GCEK — Government College of Engineering, Kannur.",
+  description: "Workshops, hackathons, meetups, and learning sessions at μLearn GCEK — Government College of Engineering, Kannur.",
 };
 
-function upcomingEvents(): Event[] {
-  return events
-    .filter((e) => e.status === "upcoming" || e.status === "ongoing")
-    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
-}
-
-function pastEvents(): Event[] {
-  return events
-    .filter((e) => e.status === "past")
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-}
-
 export default function EventsPage() {
-  const upcoming = upcomingEvents();
-  const past = pastEvents();
-  const hasEvents = upcoming.length + past.length > 0;
+  const upcoming = events.filter((event) => event.status !== "past").sort((a, b) => a.date.localeCompare(b.date));
+  const past = events.filter((event) => event.status === "past").sort((a, b) => b.date.localeCompare(a.date));
 
   return (
-    <>
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-brand-50 opacity-60 blur-3xl"
-        />
-
-        <Container className="relative pt-16 sm:pt-24 lg:pt-32">
-          <Reveal>
-            <p className="mb-6 text-sm font-medium text-brand-600">
-              <MuLearn /> GCEK
-            </p>
-          </Reveal>
-
-          <Reveal delay={80}>
-            <h1 className="max-w-4xl font-display text-[clamp(2.5rem,6vw,4.5rem)] font-bold leading-[1.05] tracking-tight text-ink">
-              What&apos;s happening at{" "}
-              <span className="text-brand-600">μLearn GCEK</span>
-            </h1>
-          </Reveal>
-
-          <Reveal delay={160}>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
-              Workshops, hackathons, meetups, and learning sessions — the events
-              that bring the chapter together.
-            </p>
-          </Reveal>
+    <div className="bg-[#f6f5ef] text-[#20211f]">
+      <section aria-labelledby="events-title">
+        <Container className="pb-12 pt-14 sm:pb-16 sm:pt-20 lg:pt-24">
+          <p className="journal-kicker font-mono text-xs uppercase tracking-widest text-brand-700">{eventsCopy.kicker}</p>
+          <div className="mt-8 grid gap-8 lg:grid-cols-[2fr_1fr] lg:items-end lg:gap-16">
+            <h1 id="events-title" className="journal-title max-w-3xl font-display text-[clamp(2.75rem,6.5vw,5.5rem)] font-semibold leading-[1.02] tracking-[-0.055em]">{eventsCopy.title}</h1>
+            <p className="max-w-xl text-base leading-relaxed text-ink/70">{eventsCopy.introduction}</p>
+          </div>
+          <nav aria-label="Event sections" className="journal-rule mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-ink/20 pt-4 font-mono text-xs">
+            <Link href="#upcoming" className="journal-link py-2 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-brand-700">Coming up / {upcoming.length}</Link>
+            <Link href="#archive" className="journal-link py-2 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-brand-700">Archive / {past.length}</Link>
+          </nav>
         </Container>
       </section>
-
-      {/* Events content */}
-      <Container className="pb-20 pt-10 sm:pb-28 sm:pt-14">
-        {!hasEvents ? (
-          /* Empty state */
-          <Reveal delay={200}>
-            <div className="flex flex-col items-center gap-6 rounded-2xl border border-ink/5 bg-paper-soft px-6 py-20 text-center sm:py-28">
-              <div
-                aria-hidden="true"
-                className="flex size-16 items-center justify-center rounded-2xl bg-brand-50"
-              >
-                <Calendar className="size-7 text-brand-500" />
-              </div>
-              <div className="max-w-md">
-                <h2 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-                  No events yet
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-                  Events, workshops, and sessions will be listed here as they
-                  are announced. Check back soon or join the community to stay
-                  updated.
-                </p>
-              </div>
+      <Container className="pb-16 sm:pb-24">
+        <section id="upcoming" aria-labelledby="upcoming-title" className="journal-section scroll-mt-24">
+          <div className="journal-rule grid gap-6 border-t border-ink/30 py-8 md:grid-cols-[1fr_2fr] md:gap-16">
+            <div>
+              <p className="journal-kicker font-mono text-xs uppercase tracking-widest text-brand-700">01 / Coming up</p>
+              <h2 id="upcoming-title" className="mt-5 text-2xl font-semibold tracking-tight sm:text-3xl">{eventsCopy.upcomingTitle}</h2>
             </div>
-          </Reveal>
-        ) : (
-          <>
-            {/* Upcoming events */}
-            {upcoming.length > 0 && (
-              <section aria-label="Upcoming events">
-                <Reveal>
-                  <div className="flex items-end justify-between gap-6">
-                    <div>
-                      <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-brand-600">
-                        Coming up
-                      </p>
-                      <h2 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-                        Upcoming events
-                      </h2>
-                    </div>
-                  </div>
-                </Reveal>
-
-                <div className="mt-8 grid gap-5 sm:grid-cols-2">
-                  {upcoming.map((event, i) => (
-                    <Reveal key={event.slug} delay={(i % 2) * 60}>
-                      <EventCard event={event} />
-                    </Reveal>
-                  ))}
-                </div>
-              </section>
+            {upcoming.length ? (
+              <div className="divide-y divide-ink/20">{upcoming.map((event) => <EventCard key={event.slug} event={event} />)}</div>
+            ) : (
+              <div className="border-l-2 border-brand-700 pl-5 sm:pl-8">
+                <p className="font-mono text-xs uppercase tracking-wider text-ink/70">Calendar / No published entries</p>
+                <h3 className="mt-5 text-xl font-semibold tracking-tight sm:text-2xl">{eventsCopy.emptyUpcomingTitle}</h3>
+                <p className="mt-4 max-w-xl leading-relaxed text-ink/70">{eventsCopy.emptyUpcomingDescription}</p>
+                <Link href="/contact" className="journal-link mt-6 inline-block py-2 text-sm font-medium text-brand-700 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-brand-700">Find the available community channels →</Link>
+              </div>
             )}
-
-            {/* Past events */}
-            {past.length > 0 && (
-              <section aria-label="Past events" className="mt-16 sm:mt-24">
-                <Reveal>
-                  <div className="flex items-end justify-between gap-6">
-                    <div>
-                      <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
-                        Archive
-                      </p>
-                      <h2 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-                        Past events
-                      </h2>
-                    </div>
-                  </div>
-                </Reveal>
-
-                <div className="mt-8 grid gap-5 sm:grid-cols-2">
-                  {past.map((event, i) => (
-                    <Reveal key={event.slug} delay={(i % 2) * 60}>
-                      <EventCard event={event} />
-                    </Reveal>
-                  ))}
-                </div>
-              </section>
+          </div>
+        </section>
+        <section id="archive" aria-labelledby="archive-title" className="journal-section mt-12 scroll-mt-24 sm:mt-20">
+          <div className="journal-rule grid gap-6 border-t border-ink/30 py-8 md:grid-cols-[1fr_2fr] md:gap-16">
+            <div>
+              <p className="journal-kicker font-mono text-xs uppercase tracking-widest text-brand-700">02 / Looking back</p>
+              <h2 id="archive-title" className="mt-5 text-2xl font-semibold tracking-tight sm:text-3xl">{eventsCopy.archiveTitle}</h2>
+            </div>
+            {past.length ? (
+              <div className="divide-y divide-ink/20">{past.map((event) => <EventCard key={event.slug} event={event} />)}</div>
+            ) : (
+              <div>
+                <h3 className="text-xl font-semibold tracking-tight">{eventsCopy.emptyArchiveTitle}</h3>
+                <p className="mt-4 max-w-xl leading-relaxed text-ink/70">{eventsCopy.emptyArchiveDescription}</p>
+                <Link href="/about#method" className="journal-link mt-6 inline-block py-2 text-sm font-medium text-brand-700 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-brand-700">Read how learning happens here →</Link>
+              </div>
             )}
-          </>
-        )}
+          </div>
+        </section>
       </Container>
-
-      <JoinCTA />
-    </>
+    </div>
   );
 }

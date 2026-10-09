@@ -1,81 +1,34 @@
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { EventCard } from "@/components/events/EventCard";
-import { events, type Event } from "@/content/events";
-
-function previewEvents(): Event[] {
-  // Show upcoming first, then most recent past events — max 3 total.
-  const upcoming = events
-    .filter((e) => e.status === "upcoming" || e.status === "ongoing")
-    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
-
-  if (upcoming.length >= 3) return upcoming.slice(0, 3);
-
-  const past = events
-    .filter((e) => e.status === "past")
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-
-  return [...upcoming, ...past].slice(0, 3);
-}
+import { events, eventsCopy } from "@/content/events";
 
 export function EventsPreview() {
-  const items = previewEvents();
-  const hasEvents = items.length > 0;
-
+  const upcoming = events.filter((event) => event.status !== "past").sort((a, b) => a.date.localeCompare(b.date));
+  const past = events.filter((event) => event.status === "past").sort((a, b) => b.date.localeCompare(a.date));
+  const items = [...upcoming, ...past].slice(0, 3);
   return (
-    <section aria-label="Events preview" className="bg-paper-warm">
-      <Container className="py-20 sm:py-28">
-        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-          <Reveal>
-            <SectionHeading
-              kicker="Events"
-              title="What's happening at μLearn GCEK"
-              description="Workshops, hackathons, meetups, and learning sessions — see what's coming up."
-            />
-          </Reveal>
-          <Reveal delay={120}>
-            <Button variant="ghost" href="/events" className="shrink-0">
-              All events
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Button>
-          </Reveal>
-        </div>
-
-        {hasEvents ? (
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((event, i) => (
-              <Reveal key={event.slug} delay={(i % 3) * 60} className="h-full">
-                <EventCard event={event} />
-              </Reveal>
-            ))}
+    <section aria-labelledby="events-preview-title" className="journal-section bg-[#f6f5ef] text-[#20211f]">
+      <Container className="py-16 sm:py-24">
+        <div className="journal-rule border-t border-ink/30 pt-6">
+          <p className="journal-kicker font-mono text-xs uppercase tracking-widest text-brand-700">Events / The chapter calendar</p>
+          <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
+            <h2 id="events-preview-title" className="max-w-2xl font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">{eventsCopy.previewTitle}</h2>
+            <Button variant="ghost" href="/events" className="journal-link px-0 text-brand-700 decoration-brand-700">The events ledger <ArrowRight className="size-4" aria-hidden="true" /></Button>
           </div>
+        </div>
+        {items.length ? (
+          <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">{items.map((event) => <div key={event.slug} className="border-t border-ink/20 pt-6"><EventCard event={event} /></div>)}</div>
         ) : (
-          <Reveal delay={150}>
-            <div className="relative mt-12 rounded-2xl border border-ink/5 bg-paper-soft px-6 py-14 text-center sm:py-20">
-              <div className="flex flex-col items-center gap-5">
-                <div
-                  aria-hidden="true"
-                  className="flex size-16 items-center justify-center rounded-2xl bg-brand-50 font-display text-2xl font-bold text-brand-600"
-                >
-                  μ
-                </div>
-                <h3 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
-                  Events coming soon
-                </h3>
-                <p className="max-w-sm text-sm leading-relaxed text-ink-soft">
-                  Workshops, meetups, and learning sessions will appear here as
-                  they are announced.
-                </p>
-                <Button variant="secondary" href="/events" size="sm" className="mt-1">
-                  View events
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </Button>
-              </div>
+          <div className="mt-10 grid gap-5 border-t border-ink/20 py-8 md:grid-cols-[1fr_2fr] md:gap-16">
+            <p className="font-mono text-xs uppercase tracking-wider text-ink/70">No published dates</p>
+            <div>
+              <p className="max-w-xl leading-relaxed text-ink/70">{eventsCopy.previewEmpty}</p>
+              <Link href="/about#method" className="journal-link mt-4 inline-block py-2 text-sm font-medium text-brand-700 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-brand-700">Explore peer learning →</Link>
             </div>
-          </Reveal>
+          </div>
         )}
       </Container>
     </section>

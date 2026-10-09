@@ -1,56 +1,30 @@
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/ui/Reveal";
-import { ecosystemTerms } from "@/content/about";
+import { aboutCopy, ecosystemTerms } from "@/content/about";
 
 export function EcosystemBand() {
   return (
-    <section aria-label="μLearn vocabulary">
-      <Container className="py-20 sm:py-28">
-        <Reveal>
-          <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-brand-600">
-            The vocabulary
-          </p>
-          <h2 className="max-w-xl font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            Speak fluent community
-          </h2>
-          <p className="mt-4 max-w-lg text-base leading-relaxed text-ink-soft">
-            Four words you&apos;ll hear constantly inside μLearn. Learn them
-            once and the whole ecosystem opens up.
-          </p>
-        </Reveal>
-
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {ecosystemTerms.map((item, index) => (
-            <Reveal key={item.term} delay={(index % 4) * 90} className="h-full">
-              <article className="h-full rounded-2xl border border-ink/5 bg-paper-soft p-6 transition-all duration-200 hover:shadow-card motion-reduce:transition-none">
-                <span
-                  aria-hidden="true"
-                  className="mb-2 inline-flex size-8 items-center justify-center rounded-lg bg-brand-50 text-xs font-semibold text-brand-600"
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="font-display text-lg font-bold tracking-tight">
-                  {item.term}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                  {item.definition}
-                </p>
-              </article>
-            </Reveal>
-          ))}
+    <section id="vocabulary" aria-labelledby="vocabulary-title" className="journal-section scroll-mt-24">
+      <Container className="pb-16 sm:pb-24">
+        <div className="journal-rule grid gap-8 border-t border-ink/30 pt-8 md:grid-cols-[1fr_1.5fr] md:gap-16">
+          <div>
+            <p className="journal-kicker font-mono text-xs uppercase tracking-widest text-brand-700">03 / Field guide</p>
+            <h2 id="vocabulary-title" className="mt-6 font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">{aboutCopy.glossaryTitle}</h2>
+            <p className="mt-5 max-w-sm leading-relaxed text-ink/70">{aboutCopy.glossaryDescription}</p>
+          </div>
+          <div className="border-t border-ink/20">
+            {ecosystemTerms.map((item, index) => (
+              <details key={item.term} className="group border-b border-ink/20 open:pb-6">
+                <summary className="flex min-h-16 cursor-pointer list-none items-center gap-4 py-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-700 [&::-webkit-details-marker]:hidden">
+                  <span aria-hidden="true" className="font-mono text-xs text-brand-700">{String(index + 1).padStart(2, "0")}</span>
+                  <h3 className="flex-1 text-lg font-semibold tracking-tight">{item.term}</h3>
+                  <span aria-hidden="true" className="font-mono text-xl text-brand-700 group-open:hidden">+</span>
+                  <span aria-hidden="true" className="hidden font-mono text-xl text-brand-700 group-open:block">−</span>
+                </summary>
+                <p className="max-w-xl pl-8 text-sm leading-relaxed text-ink/70">{item.definition}</p>
+              </details>
+            ))}
+          </div>
         </div>
-
-        <Reveal delay={220}>
-          <blockquote className="mt-14 max-w-2xl border-l-4 border-brand-300 pl-6 sm:pl-8">
-            <p className="font-display text-xl font-medium leading-snug text-ink sm:text-2xl">
-              &ldquo;Our job isn&apos;t to stack up events. It&apos;s to make
-              learning-by-doing the default on this campus.&rdquo;
-            </p>
-            <footer className="mt-4 text-xs text-ink-muted">
-              — how we think about running this chapter
-            </footer>
-          </blockquote>
-        </Reveal>
       </Container>
     </section>
   );

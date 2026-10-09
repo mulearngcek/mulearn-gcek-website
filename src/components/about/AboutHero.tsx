@@ -1,35 +1,24 @@
+import Link from "next/link";
 import { Container } from "@/components/ui/Container";
-import { Highlight } from "@/components/ui/Highlight";
-import { MuLearn } from "@/components/brand/MuLearn";
-import { Reveal } from "@/components/ui/Reveal";
+import { aboutCopy } from "@/content/about";
 
 export function AboutHero() {
   return (
-    <section className="relative overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-brand-50 opacity-60 blur-3xl"
-      />
-
-      <Container className="relative pt-16 sm:pt-24 lg:pt-32">
-        <Reveal>
-          <p className="mb-6 text-sm font-medium text-brand-600">
-            About <MuLearn /> GCEK
-          </p>
-        </Reveal>
-
-        <Reveal delay={80}>
-          <h1 className="max-w-4xl font-display text-[clamp(2.5rem,6vw,4.5rem)] font-bold leading-[1.05] tracking-tight text-ink">
-            Here&apos;s how we{" "}
-            <Highlight>learn together</Highlight>
-          </h1>
-        </Reveal>
-        <Reveal delay={160}>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
-            μLearn GCEK in three parts: the movement we belong to, the chapter
-            we run, and the way learning actually happens here.
-          </p>
-        </Reveal>
+    <section aria-labelledby="about-title">
+      <Container className="pb-12 pt-14 sm:pb-16 sm:pt-20 lg:pt-24">
+        <p className="journal-kicker font-mono text-xs uppercase tracking-widest text-brand-700">{aboutCopy.kicker}</p>
+        <div className="mt-8 grid gap-8 lg:grid-cols-[2fr_1fr] lg:items-end lg:gap-16">
+          <h1 id="about-title" className="journal-title max-w-3xl font-display text-[clamp(2.75rem,6.5vw,5.5rem)] font-semibold leading-[1.02] tracking-[-0.055em]">{aboutCopy.title}</h1>
+          <div>
+            <p className="max-w-xl text-base leading-relaxed text-ink/70">{aboutCopy.introduction}</p>
+            <nav aria-label="On this page" className="mt-7 flex flex-wrap gap-x-6 gap-y-3 font-mono text-xs">
+              <Link href="#story" className="journal-link min-h-6 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-brand-700">Our story</Link>
+              <Link href="#method" className="journal-link min-h-6 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-brand-700">The method</Link>
+              <Link href="#vocabulary" className="journal-link min-h-6 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-brand-700">Field guide</Link>
+            </nav>
+          </div>
+        </div>
+        <p className="journal-rule mt-12 border-t border-ink/20 pt-4 font-mono text-xs text-ink/70">μLearn GCEK / Government College of Engineering, Kannur</p>
       </Container>
     </section>
   );

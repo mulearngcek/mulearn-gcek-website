@@ -29,7 +29,7 @@ export interface Event {
   venue?: string;
   category: EventCategory;
   status: EventStatus;
-  /** Path under /images/events/, e.g. "git-basics.jpg". Falls back to a tasteful placeholder. */
+  /** Optional photo under /images/events/, e.g. "git-basics.jpg". Omit for a text-only entry. */
   image?: string;
   alt?: string;
   /** External link for registration, details, etc. */
@@ -57,3 +57,17 @@ export interface Event {
 //   alt: "Students working on laptops during the Git Basics workshop",
 // },
 export const events: Event[] = [];
+
+export const eventsCopy = {
+  kicker: "02 / The events ledger",
+  title: "Make time to learn together.",
+  introduction: "Workshops, hackathons, meetups, and learning sessions. The chapter’s programme, with the details you need to take part.",
+  upcomingTitle: "Next on the calendar",
+  emptyUpcomingTitle: "No upcoming events published.",
+  emptyUpcomingDescription: "There are no confirmed dates or registration links listed here yet. When an event is published, its date, venue, and available details will appear in this ledger.",
+  archiveTitle: "The event archive",
+  emptyArchiveTitle: "No past events published.",
+  emptyArchiveDescription: "This archive will hold real chapter events as their details are added. An empty ledger is not a record of inactivity — it means there are no published entries yet.",
+  previewTitle: "The next reason to get together.",
+  previewEmpty: "No upcoming dates are published yet. Explore how the chapter learns together while the calendar is empty.",
+} as const;

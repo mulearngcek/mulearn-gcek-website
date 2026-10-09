@@ -4,7 +4,6 @@ import { StorySections } from "@/components/about/StorySections";
 import { PeerFlow } from "@/components/about/PeerFlow";
 import { EcosystemBand } from "@/components/about/EcosystemBand";
 import { WhyJoin } from "@/components/about/WhyJoin";
-import { JoinCTA } from "@/components/home/JoinCTA";
 
 export const metadata: Metadata = {
   title: "About",
@@ -14,13 +13,12 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <>
+    <div className="bg-[#f6f5ef] text-[#20211f]">
       <AboutHero />
       <StorySections />
       <PeerFlow />
       <EcosystemBand />
       <WhyJoin />
-      <JoinCTA />
-    </>
+    </div>
   );
 }

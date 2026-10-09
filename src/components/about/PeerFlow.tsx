@@ -1,46 +1,26 @@
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { explainerSteps } from "@/content/about";
+import { aboutCopy, explainerSteps } from "@/content/about";
 
 export function PeerFlow() {
   return (
-    <section aria-label="How peer learning works" className="bg-paper-warm">
-      <Container className="py-20 sm:py-28">
-        <Reveal>
-          <SectionHeading
-            kicker="The method"
-            title="How learning actually happens here"
-            description="No lectures, no attendance sheets. Just a loop that repeats until skills become habits."
-          />
-        </Reveal>
-
-        <div className="relative mt-14">
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-[6%] top-6 hidden h-px bg-ink/10 md:block"
-          />
-          <ol className="grid gap-10 sm:grid-cols-2 md:grid-cols-4 md:gap-6">
-            {explainerSteps.map((step, index) => (
-              <li key={step.title} className="relative flex gap-5 md:block">
-                <Reveal delay={index * 110}>
-                  <span
-                    aria-hidden="true"
-                    className="relative z-10 grid size-12 shrink-0 place-items-center rounded-xl bg-brand-600 font-mono text-sm font-bold text-white"
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-5 font-display text-lg font-bold tracking-tight">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 max-w-xs text-sm leading-relaxed text-ink-soft">
-                    {step.description}
-                  </p>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
+    <section id="method" aria-labelledby="method-title" className="journal-section scroll-mt-24">
+      <Container className="pb-16 sm:pb-24">
+        <div className="journal-rule grid gap-6 border-t border-ink/30 pt-8 md:grid-cols-[1fr_1.5fr] md:gap-16">
+          <p className="journal-kicker font-mono text-xs uppercase tracking-widest text-brand-700">02 / The method</p>
+          <div>
+            <h2 id="method-title" className="max-w-xl font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">{aboutCopy.methodTitle}</h2>
+            <p className="mt-5 max-w-xl leading-relaxed text-ink/70">{aboutCopy.methodDescription}</p>
+          </div>
         </div>
+        <ol className="mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+          {explainerSteps.map((step, index) => (
+            <li key={step.title} className="border-t border-ink/20 py-6">
+              <span className="font-mono text-sm text-brand-700">{String(index + 1).padStart(2, "0")}</span>
+              <h3 className="mt-6 text-xl font-semibold tracking-tight">{step.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-ink/70">{step.description}</p>
+            </li>
+          ))}
+        </ol>
       </Container>
     </section>
   );
