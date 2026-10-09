@@ -16,11 +16,11 @@ export function SectionHeading({
   return (
     <div className={cn("max-w-2xl", className)}>
       {kicker && (
-        <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-brand-600">
+        <p className="journal-kicker mb-5 text-brand-700">
           {kicker}
         </p>
       )}
-      <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+      <h2 className="journal-title font-display text-3xl font-semibold leading-[1.05] tracking-[-0.045em] text-ink sm:text-5xl">
         {title}
       </h2>
       {description && (

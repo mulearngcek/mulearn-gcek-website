@@ -9,20 +9,20 @@ type ButtonVariant = "primary" | "secondary" | "accent" | "ghost";
 type ButtonSize = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 font-medium transition-all duration-200 ease-out-soft outline-offset-2 outline-brand-600 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex shrink-0 items-center justify-center gap-3 font-medium transition-colors duration-200 outline-offset-4 outline-brand-700 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "rounded-full bg-ink text-white hover:-translate-y-0.5 hover:shadow-lift",
+    "border border-ink bg-ink text-paper hover:bg-brand-700 hover:border-brand-700",
   secondary:
-    "rounded-full border border-ink/15 bg-white text-ink hover:-translate-y-0.5 hover:shadow-card",
+    "border border-ink/30 bg-transparent text-ink hover:bg-ink hover:text-paper",
   accent:
-    "rounded-full bg-brand-600 text-white hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-lift",
+    "border border-brand-700 bg-brand-700 text-white hover:bg-brand-900 hover:border-brand-900",
   ghost: "text-ink-soft underline decoration-brand-300 decoration-2 underline-offset-4 hover:text-brand-600",
 };
 
 const sizes: Record<ButtonSize, string> = {
-  sm: "h-9 px-4 text-xs",
+  sm: "min-h-11 px-4 text-xs",
   md: "h-11 px-6 text-sm",
   lg: "h-12 px-7 text-sm",
 };
