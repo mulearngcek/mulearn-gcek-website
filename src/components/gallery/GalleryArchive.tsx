@@ -62,7 +62,7 @@ export function GalleryArchive({ items }: { items: GalleryItem[] }) {
       <div className="mt-8 grid items-start gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((item, index) => (
           <figure key={item.src} className={index === 0 ? "lg:col-span-2 lg:row-span-2" : ""}>
-            <button type="button" onClick={() => setLightboxIndex(index)} aria-label={`View image: ${item.caption || item.alt}`} className="group block w-full overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-700">
+            <button type="button" onClick={() => setLightboxIndex(index)} onKeyDown={event => { if (event.key === "Enter") { event.preventDefault(); setLightboxIndex(index); } }} aria-label={`View image: ${item.caption || item.alt}`} className="group block w-full overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-700">
               <Image src={`/images/gallery/${item.src}`} alt={item.alt} width={item.width || 800} height={item.height || 600} sizes={index === 0 ? "(min-width: 1024px) 800px, (min-width: 640px) 50vw, 100vw" : "(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"} className="h-auto w-full transition-transform duration-200 group-hover:scale-[1.02] motion-reduce:transition-none" />
             </button>
             <figcaption className="mt-4 border-t border-ink/20 pt-3">

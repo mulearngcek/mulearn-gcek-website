@@ -58,6 +58,18 @@ export interface Event {
 // },
 export const events: Event[] = [];
 
+/** Keep the calendar honest when an event's status was not updated after its date. */
+export function getEventTimeline(asOf = new Date().toISOString().slice(0, 10)) {
+  const upcoming = events
+    .filter((event) => event.status !== "past" && event.date >= asOf)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const past = events
+    .filter((event) => event.status === "past" || event.date < asOf)
+    .sort((a, b) => b.date.localeCompare(a.date));
+
+  return { upcoming, past };
+}
+
 export const eventsCopy = {
   kicker: "02 / The events ledger",
   title: "Make time to learn together.",

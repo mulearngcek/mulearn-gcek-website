@@ -5,14 +5,17 @@ import { cn } from "@/lib/utils";
 export function Logo({
   inverted = false,
   className,
+  onClick,
 }: {
   inverted?: boolean;
   className?: string;
+  onClick?: React.MouseEventHandler<HTMLAnchorElement>;
 }) {
   return (
     <Link
       href="/"
       aria-label="μLearn GCEK — Home"
+      onClick={onClick}
       className={cn(
         "group inline-flex items-center gap-3 outline-offset-4 outline-brand-600 focus-visible:outline-2",
         className,

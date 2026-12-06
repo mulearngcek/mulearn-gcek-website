@@ -24,6 +24,7 @@ export function Lightbox({ items, index, onClose, onNavigate }: LightboxProps) {
     const trigger = document.activeElement as HTMLElement | null;
     const previousOverflow = document.body.style.overflow;
     dialog.showModal();
+    dialog.querySelector<HTMLElement>("button:not(:disabled)")?.focus();
     document.body.style.overflow = "hidden";
     return () => {
       dialog.close();
@@ -40,6 +41,16 @@ export function Lightbox({ items, index, onClose, onNavigate }: LightboxProps) {
 
   return (
     <dialog ref={dialogRef} aria-label="Gallery image viewer" aria-describedby="lightbox-caption" onCancel={(event) => { event.preventDefault(); onClose(); }} onClick={(event) => { if (event.target === event.currentTarget) onClose(); }} onKeyDown={(event) => {
+      if (event.key === "Tab") {
+        const dialog = dialogRef.current;
+        if (!dialog) return;
+        const focusable = dialog.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), [tabindex]:not([tabindex="-1"])');
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!first || !last) return;
+        if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
+      }
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         event.preventDefault();
         if (total > 1) { if (event.key === "ArrowLeft") previous(); else next(); }

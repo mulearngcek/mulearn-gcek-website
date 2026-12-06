@@ -31,6 +31,17 @@ every file includes a filled-in example you can copy.
 - **Don't invent links.** In `site.ts`, `links.joinUrl` and the socials start
   empty on purpose; fill them only with real destinations.
 
+## Keeping the chapter pages current
+
+Use the content modules above as the single source of truth. A quick update cycle:
+
+1. **After an event:** add its verified title, date, category, and useful participation details to `events.ts`. Add a real image only when it is available and cleared to publish. Past-dated entries automatically move out of the upcoming list.
+2. **When the committee changes:** archive the outgoing roster as described in `team.ts`, then update the current groups and members. Check the homepage core-team preview as well as the full team page.
+3. **When sharing chapter moments:** add approved, optimized photographs and descriptive alt text to `gallery.ts`; keep announcement artwork identified as artwork rather than presenting it as event photography.
+4. **Before publishing:** verify names, dates, roles, links, image paths, and permissions with the chapter. Remove or update information that is no longer current.
+
+There is intentionally no guessed “last updated” date: freshness comes from checking the actual details, not a timestamp that can go stale.
+
 ## Running the site locally
 
 ```bash

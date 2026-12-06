@@ -10,10 +10,10 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <EventsPreview />
       <ValueProps />
       <WhatWeDo />
       <TeamPreview />
-      <EventsPreview />
       <GalleryPreview />
       <JoinCTA />
     </>

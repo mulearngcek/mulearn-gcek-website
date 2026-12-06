@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { EventCard } from "@/components/events/EventCard";
 import { CalendarNote } from "@/components/events/CalendarNote";
-import { events, eventsCopy } from "@/content/events";
+import { eventsCopy, getEventTimeline } from "@/content/events";
 
 export const metadata: Metadata = {
   title: "Events",
@@ -12,8 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default function EventsPage() {
-  const upcoming = events.filter((event) => event.status !== "past").sort((a, b) => a.date.localeCompare(b.date));
-  const past = events.filter((event) => event.status === "past").sort((a, b) => b.date.localeCompare(a.date));
+  const { upcoming, past } = getEventTimeline();
 
   return (
     <div className="bg-paper text-ink">

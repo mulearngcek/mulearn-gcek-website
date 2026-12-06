@@ -60,6 +60,17 @@ export function Hero() {
                     </figcaption>
                   </figure>
                 ))}
+                <figure>
+                  <Link href="/gallery" aria-label="View the Execom 2026 announcement artwork in the gallery" className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-700">
+                    <div className="relative aspect-[5/4] overflow-hidden bg-paper-soft">
+                      <Image src="/images/gallery/posters/execom-2026-leadership.webp" alt="" fill sizes="(min-width: 1024px) 200px, (min-width: 640px) 35vw, 40vw" className="object-cover object-top transition-transform duration-300 hover:scale-[1.03]" />
+                    </div>
+                  </Link>
+                  <figcaption className="mt-2">
+                    <p className="text-xs font-medium leading-snug sm:text-sm">Chapter, in the making.</p>
+                    <p className="mt-1 text-[0.625rem] leading-relaxed text-ink-soft sm:text-xs">Execom ’26 / Announcement artwork</p>
+                  </figcaption>
+                </figure>
               </div>
               <div className="mt-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-t border-ink/25 pt-4">
                 <p className="max-w-48 text-sm leading-relaxed">Learning starts with a conversation.</p>
