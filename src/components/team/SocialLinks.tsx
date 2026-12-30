@@ -1,4 +1,4 @@
-import type { SocialKey, TeamMember } from "@/content/team";
+import type { SocialKey, TeamMember } from "@/content/execom/types";
 
 const paths: Record<SocialKey, string> = {
   linkedin:
@@ -14,7 +14,7 @@ export function SocialLinks({ member }: { member: TeamMember }) {
   const entries = Object.entries(member.socials) as [SocialKey, string][];
 
   return (
-    <span className="inline-flex items-center gap-1">
+    <span className="inline-flex flex-wrap items-center gap-1">
       {entries.map(([key, href]) => (
         <a
           key={key}
@@ -22,9 +22,13 @@ export function SocialLinks({ member }: { member: TeamMember }) {
           target="_blank"
           rel="noreferrer"
           aria-label={`${member.name} on ${key}`}
-          className="grid size-8 place-items-center rounded-full text-ink-muted transition-colors duration-150 outline-offset-2 outline-brand-600 focus-visible:outline-2 hover:bg-brand-50 hover:text-brand-600"
+          className="grid size-11 place-items-center rounded-full text-ink-soft transition-colors duration-150 outline-offset-2 outline-brand-700 focus-visible:outline-2 hover:bg-lilac hover:text-brand-700"
         >
-          <svg viewBox="0 0 24 24" className="size-4 fill-current" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            className="size-4 fill-current"
+            aria-hidden="true"
+          >
             <path d={paths[key]} />
           </svg>
         </a>

@@ -1,31 +1,42 @@
 "use client";
-
 import Image from "next/image";
 import { useState } from "react";
-import { initialsOf } from "@/content/team";
+import { initialsOf } from "@/lib/initials";
+import type { TeamMember } from "@/content/execom/types";
 
-export function MemberPortrait({ name, photo, position, sizes }: { name: string; photo?: string; position?: string; sizes?: string }) {
+export function MemberPortrait({
+  member,
+  small = false,
+}: {
+  member: TeamMember;
+  small?: boolean;
+}) {
   const [failed, setFailed] = useState(false);
-
   return (
-    <div className="relative aspect-[4/5] overflow-hidden bg-paper-soft">
-      {photo && !failed ? (
+    <div
+      className={
+        "relative overflow-hidden aspect-square bg-lilac " +
+        (small ? "rounded-full w-14 sm:w-20" : "max-w-[184px] rounded-sm")
+      }
+    >
+      {member.photo && !failed ? (
         <Image
-          src={`/images/team/${photo}`}
-          alt={`Portrait of ${name}`}
+          src={"/images/team/" + member.photo}
           fill
-          sizes={sizes || "(min-width: 1440px) 292px, (min-width: 1024px) 23vw, 46vw"}
-          className="object-cover transition-transform duration-300 group-hover/member:scale-[1.025] motion-reduce:transform-none"
-          style={{ objectPosition: position || "50% 20%" }}
+          sizes={small ? "80px" : "184px"}
+          alt={small ? "" : "Portrait of " + member.name}
           onError={() => setFailed(true)}
+          className="object-cover"
+          style={{ objectPosition: member.photoPosition || "50% 20%" }}
         />
       ) : (
-        <div className="grid h-full place-content-center px-3 text-center">
-          <span aria-hidden="true" className="text-4xl font-medium text-ink-soft sm:text-5xl">{initialsOf(name)}</span>
-          <span className="journal-kicker mt-4 text-ink-soft">Portrait unavailable</span>
-        </div>
+        <span
+          aria-hidden
+          className="grid h-full place-items-center text-xl font-bold text-brand-700"
+        >
+          {initialsOf(member.name)}
+        </span>
       )}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 border border-ink/15" />
     </div>
   );
 }
