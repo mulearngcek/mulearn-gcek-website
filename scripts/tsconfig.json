@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2022",
+    "module": "CommonJS",
+    "skipLibCheck": true,
+    "outDir": "../.redesign-tools/checks",
+    "rootDir": ".."
+  },
+  "include": ["check-content.ts"]
+}

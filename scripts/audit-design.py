@@ -19,7 +19,7 @@ except ImportError as error:
     raise SystemExit("Install the audit dependency: python3 -m pip install websocket-client") from error
 
 PROJECT = Path(__file__).resolve().parents[1]
-ROUTES = ("/", "/about", "/events", "/gallery", "/team", "/contact")
+ROUTES = ("/", "/about", "/initiatives", "/events", "/gallery", "/team", "/contact")
 WIDTHS = (320, 375, 390, 430, 768, 1024, 1440, 1920)
 
 
@@ -78,46 +78,52 @@ class Browser:
         raise RuntimeError(f"Browser condition timed out: {expression}")
 
     def navigate(self, base, route, width):
+        # Reset the document even when navigating to the same URL at another size.
+        self.call("Page.navigate", {"url": "about:blank"})
+        self.wait("location.href === 'about:blank'")
         self.call("Emulation.setDeviceMetricsOverride", {"width": width, "height": 900, "deviceScaleFactor": 1, "mobile": False})
         result = self.call("Page.navigate", {"url": base + route})
         if result.get("errorText"):
             raise RuntimeError(f"Navigation failed for {route}: {result['errorText']}")
         self.wait(f"location.pathname === {json.dumps(route)} && document.readyState === 'complete'")
         self.js("document.fonts.ready.then(() => true)")
+        # Scroll each pending image into view and wait there for decoding. A fast
+        # sweep can return to the top before Chrome schedules lazy requests.
         self.js("""(async () => {
-            for (let y = 0; y < document.documentElement.scrollHeight; y += 700) {
-                window.scrollTo({ top: y, behavior: 'instant' });
-                await new Promise(resolve => setTimeout(resolve, 100));
+            for (const image of document.images) {
+                if (!image.complete) image.scrollIntoView({block:"center", behavior:"instant"});
+                try { await image.decode(); }
+                catch { throw new Error("Unable to decode " + image.src); }
             }
-            window.scrollTo({ top: 0, behavior: 'instant' });
+            window.scrollTo({top:0,behavior:"instant"});
         })()""")
-        try:
-            self.wait("Array.from(document.images).every(image => image.complete)", timeout=45)
-        except RuntimeError as error:
-            pending = self.js("Array.from(document.images).filter(i => !i.complete).map(i => ({src: i.currentSrc || i.src, loading: i.loading}))")
-            raise RuntimeError(f"Images did not settle on {route} at {width}px: {pending}") from error
+        self.wait("Array.from(document.images).every(i => i.complete && i.naturalWidth)")
         # Let React attach native-dialog handlers before keyboard interaction checks.
         time.sleep(0.4)
 
     def key(self, key, shift=False):
         codes = {"Enter": 13, "Escape": 27, "Tab": 9, "ArrowRight": 39, "ArrowLeft": 37}
-        for event in ("keyDown", "keyUp"):
-            self.call("Input.dispatchKeyEvent", {"type": event, "key": key, "code": key, "windowsVirtualKeyCode": codes[key], "modifiers": 8 if shift else 0})
+        for event in (("rawKeyDown", "char", "keyUp") if key == "Enter" else ("keyDown", "keyUp")):
+            self.call("Input.dispatchKeyEvent", {"type": event, "text": "\r" if event == "char" else "", "key": key, "code": key, "windowsVirtualKeyCode": codes[key], "modifiers": 8 if shift else 0})
         time.sleep(0.1)
 
     def screenshot(self, output, route, width):
         size = self.call("Page.getLayoutMetrics")["cssContentSize"]
         image = self.call("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": True, "clip": {"x": 0, "y": 0, "width": width, "height": size["height"], "scale": 1}})
-        (output / f"{route.strip('/') or 'home'}-{width}.png").write_bytes(base64.b64decode(image["data"]))
+        (output / f"{route.strip('/').replace('/', '-') or 'home'}-{width}.png").write_bytes(base64.b64decode(image["data"]))
 
 
 def audit(browser, base, output):
     checks, pages = [], {}
-    for route in ROUTES:
+    routes = list(ROUTES)
+    for route in routes:
         for width in WIDTHS:
             browser.navigate(base, route, width)
             page = browser.js("""({
                 scroll: document.documentElement.scrollWidth,
+                height: document.documentElement.scrollHeight,
+                people: [...document.querySelectorAll('article h3')].map(el=>el.textContent),
+                current: document.querySelector('nav[aria-label="Execom years"] [aria-current]')?.getAttribute("href"),
                 headings: document.querySelectorAll('h1').length,
                 broken: [...document.images].filter(i => !i.naturalWidth).map(i => i.src),
                 ids: [...document.querySelectorAll('[id]')].map(e => e.id),
@@ -128,11 +134,25 @@ def audit(browser, base, output):
             assert not page["broken"], (route, width, "broken images", page["broken"])
             assert len(page["ids"]) == len(set(page["ids"])), (route, "duplicate IDs")
             pages[route] = page
-            checks.append({"route": route, "width": width, "overflow": False, "images": "loaded"})
-            if width in (390, 1440):
+            checks.append({"route": route, "width": width, "height": page["height"], "overflow": False, "images": "loaded"})
+            if width in (375, 390, 768, 1440, 1920):
                 browser.screenshot(output, route, width)
+        for href in page["links"]:
+            if href.startswith(("/team/", "/gallery/")) and href not in routes:
+                routes.append(href)
         print(f"PASS {route}: {len(WIDTHS)} viewport widths", flush=True)
 
+    active = pages["/team"]["current"]
+    assert active and pages[active]["people"] == pages["/team"]["people"], "current team mismatch"
+    assert len(pages["/team/2026"]["people"]) == 17, "2026 directory incomplete"
+    for path in ("/team/0000", "/gallery/missing-album"):
+        try:
+            urllib.request.build_opener(urllib.request.ProxyHandler({})).open(base + path, timeout=5)
+        except urllib.error.HTTPError as error:
+            assert error.code == 404, (path, error)
+        else:
+            raise AssertionError("Expected 404 for " + path)
+    print("PASS active Execom, permanent 2026 archive and unknown archives", flush=True)
     for origin, page in pages.items():
         for href in page["links"]:
             if not href.startswith(("/", "#")) or href.startswith("//"):
@@ -147,45 +167,53 @@ def audit(browser, base, output):
     browser.navigate(base, "/", 390)
     browser.js('document.querySelector("button[aria-label=\\"Open menu\\"]").focus()')
     browser.key("Enter")
-    browser.wait('document.querySelector("#mobile-menu").open')
+    browser.wait('document.querySelector("#mobile-menu")?.open')
     for shift in (False, True):
         for _ in range(12):
             browser.key("Tab", shift)
             assert browser.js('document.querySelector("#mobile-menu").contains(document.activeElement)'), "menu focus escaped"
     browser.key("Escape")
-    assert browser.js('!document.querySelector("#mobile-menu").open && document.activeElement.getAttribute("aria-label") === "Open menu"')
+    assert browser.js('!document.querySelector("#mobile-menu")?.open && document.activeElement.getAttribute("aria-label") === "Open menu"')
     assert browser.js('document.body.style.overflow !== "hidden"')
     browser.key("Enter")
-    browser.wait('document.querySelector("#mobile-menu").open')
+    browser.wait('document.querySelector("#mobile-menu")?.open')
     browser.call("Emulation.setDeviceMetricsOverride", {"width": 1440, "height": 900, "deviceScaleFactor": 1, "mobile": False})
-    browser.wait('!document.querySelector("#mobile-menu").open')
+    browser.wait('!document.querySelector("#mobile-menu")?.open')
     assert browser.js('document.body.style.overflow !== "hidden"')
     print("PASS mobile menu: keyboard, focus trap, Escape, resize, scroll restoration", flush=True)
 
-    browser.navigate(base, "/gallery", 390)
+    album = next(path for path in routes if path.startswith("/gallery/"))
+    browser.call("Emulation.setTouchEmulationEnabled", {"enabled": True})
+    browser.navigate(base, album, 390)
     trigger = 'document.querySelector("button[aria-label^=\\"View image:\\"]")'
-    if browser.js(f"Boolean({trigger})"):
-        browser.js(f"window.auditTrigger = {trigger}; auditTrigger.focus()")
-        browser.key("Enter")
-        browser.wait('document.querySelector("dialog[aria-label=\\"Gallery image viewer\\"]").open')
-        before = browser.js('document.querySelector("#lightbox-caption").innerText')
-        multiple = browser.js('!document.querySelector("button[aria-label=\\"Next image\\"]").disabled')
-        browser.key("ArrowRight")
-        if multiple:
-            assert before != browser.js('document.querySelector("#lightbox-caption").innerText'), "gallery did not advance"
-        for _ in range(8):
-            browser.key("Tab")
-            assert browser.js('document.querySelector("dialog[aria-label=\\"Gallery image viewer\\"]").contains(document.activeElement)')
-        browser.key("Escape")
-        assert browser.js("document.activeElement === window.auditTrigger")
-        assert browser.js('document.body.style.overflow !== "hidden"')
-        print("PASS gallery: keyboard open, browse, focus trap, Escape, restoration", flush=True)
-        filters = browser.js('document.querySelectorAll("button[aria-pressed]").length')
-        if filters > 1:
-            browser.js('document.querySelectorAll("button[aria-pressed]")[1].click()')
-            assert browser.js('document.querySelectorAll("button[aria-pressed]")[1].getAttribute("aria-pressed") === "true"')
-            print("PASS gallery category filter", flush=True)
-
+    assert browser.js(f"Boolean({trigger})"), "album has no preview"
+    browser.js(f"window.auditTrigger = {trigger}; auditTrigger.focus()")
+    browser.key("Enter")
+    browser.wait('document.querySelector("dialog[aria-label=\\"Gallery image viewer\\"]").open')
+    before = browser.js('document.querySelector("#lightbox-caption").innerText')
+    multiple = browser.js('!document.querySelector("button[aria-label=\\"Next image\\"]").disabled')
+    browser.key("ArrowRight")
+    if multiple:
+        assert before != browser.js('document.querySelector("#lightbox-caption").innerText'), "gallery did not advance"
+        for event, x in [("touchStart", 75), ("touchMove", 180), ("touchEnd", None)]:
+            points = [{"x":x,"y":400}] if x else []
+            browser.call("Input.dispatchTouchEvent", {"type":event, "touchPoints":points})
+        browser.wait('document.querySelector("#lightbox-caption").innerText === ' + json.dumps(before))
+        print("PASS touch swipe", flush=True)
+    for _ in range(8):
+        browser.key("Tab")
+        assert browser.js('document.querySelector("dialog[aria-label=\\"Gallery image viewer\\"]").contains(document.activeElement)')
+    browser.key("Escape")
+    assert browser.js("document.activeElement === window.auditTrigger")
+    assert browser.js('document.body.style.overflow !== "hidden"')
+    print("PASS gallery: keyboard open, browse, focus trap, Escape, restoration", flush=True)
+    browser.call("Emulation.setTouchEmulationEnabled", {"enabled": False})
+    browser.navigate(base, "/gallery", 390)
+    filters = browser.js('document.querySelectorAll("button[aria-pressed]").length')
+    if filters > 1:
+        browser.js('document.querySelectorAll("button[aria-pressed]")[1].click()')
+        assert browser.js('document.querySelectorAll("button[aria-pressed]")[1].getAttribute("aria-pressed") === "true"')
+        print("PASS gallery year filter", flush=True)
     browser.navigate(base, "/about", 768)
     browser.js('document.querySelector("summary").focus()')
     browser.key("Enter")
@@ -193,6 +221,13 @@ def audit(browser, base, output):
     print("PASS field-guide keyboard disclosure", flush=True)
     browser.call("Emulation.setEmulatedMedia", {"features": [{"name": "prefers-reduced-motion", "value": "reduce"}]})
     assert browser.js("getComputedStyle(document.documentElement).scrollBehavior === 'auto'")
+    assert not browser.errors, browser.errors
+    # A deliberate 404 logs a browser network error. Capture separately.
+    for width in (375, 390, 768, 1440, 1920):
+        browser.navigate(base, "/missing-page", width)
+        assert browser.js("document.querySelectorAll('h1').length===1 && document.documentElement.scrollWidth<=innerWidth")
+        browser.screenshot(output, "/404", width)
+    browser.errors = [e for e in browser.errors if not (e.get("url","").endswith("/missing-page") and "404" in e.get("text",""))]
     assert not browser.errors, browser.errors
     return {"status": "passed", "checks": checks, "keyboard": "passed", "reducedMotion": "passed", "internalLinks": "passed", "consoleErrors": browser.errors}
 

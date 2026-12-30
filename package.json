@@ -2,13 +2,16 @@
   "name": "mulearn-gcek",
   "version": "0.1.0",
   "private": true,
-  "description": "Official website of μLearn GCEK — the μLearn campus chapter at Government College of Engineering, Kannur",
+  "description": "Official website of μLearn GCE Kannur",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "audit:design": "python3 scripts/audit-design.py"
+    "audit:design": "python3 scripts/audit-design.py",
+    "typecheck": "tsc --noEmit",
+    "check:content": "tsc -p scripts/tsconfig.json && node .redesign-tools/checks/scripts/check-content.js",
+    "prebuild": "npm run check:content"
   },
   "dependencies": {
     "clsx": "^2.1.1",
