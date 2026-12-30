@@ -1,24 +1,21 @@
-import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { Button } from "@/components/ui/Button";
+import { Plane } from "@/components/brand/Sketches";
 
+export const metadata = { title: "Page not found" };
 export default function NotFound() {
   return (
-    <Container className="flex flex-col items-start justify-center gap-7 py-28 sm:py-36">
-      <p className="text-xs font-semibold uppercase tracking-wider text-brand-600">
-        Error 404
-      </p>
-      <h1 className="max-w-3xl font-display text-5xl font-bold tracking-tight text-ink sm:text-7xl">
-        Page not found
-      </h1>
-      <p className="max-w-md leading-relaxed text-ink-soft">
-        The page you&apos;re looking for doesn&apos;t exist. Let&apos;s get you
-        back on track.
-      </p>
-      <div className="flex flex-wrap items-center gap-3">
-        <Button href="/">Back to home</Button>
-        <Button href="/contact" variant="secondary">
-          Contact us
-        </Button>
+    <Container className="section-space grid gap-6 items-center sm:grid-cols-[2fr_1fr]">
+      <div>
+        <p className="eyebrow text-brand-700">404 / Page not found</p>
+        <h1 className="page-title my-7">Lost on campus?</h1>
+        <p className="mb-6">
+          This page may have moved. Let’s get you back to the chapter.
+        </p>
+        <Button href="/">Back home</Button>
+      </div>
+      <div className="ml-auto w-3/4 max-w-80 rotate-12">
+        <Plane />
       </div>
     </Container>
   );
