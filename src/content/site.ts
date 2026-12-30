@@ -1,30 +1,33 @@
-// Global site config: identity, navigation, and every external link.
-// All URLs live here so they can be swapped without touching components.
-
 export const siteConfig = {
-  name: "μLearn GCEK",
+  name: "μLearn GCE Kannur",
   college: "Government College of Engineering, Kannur",
-  tagline: "Learn together. Build together.",
   description:
-    "μLearn GCEK is the μLearn campus chapter at Government College of Engineering, Kannur — a student community that learns by doing and builds together.",
-} as const;
+    "A student community at Government College of Engineering, Kannur. Find a learning circle, explore a subject and build projects with your peers.",
+};
 
 export const navItems = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
+  { label: "Initiatives", href: "/initiatives" },
   { label: "Events", href: "/events" },
   { label: "Gallery", href: "/gallery" },
-  { label: "Our Team", href: "/team" },
-  { label: "Contact", href: "/contact" },
-] as const;
+  { label: "Execom", href: "/team" },
+];
 
 export const links = {
-  // PLACEHOLDER: replace with the chapter's official join link when provided.
   joinUrl: "",
-  mulearn: "https://mulearn.org",
-  // PLACEHOLDER socials — fill in when real channels are provided.
+  community: "",
   email: "",
   instagram: "",
   linkedin: "",
-  community: "", // WhatsApp / Discord invite
+  mulearn: "https://mulearn.org",
+  circles: "https://mulearn.org/learning-circle",
+  interests: "https://mulearn.org/interest-groups",
 };
+
+export const chapterLinks = [
+  { label: "Community group", href: links.community },
+  { label: "Instagram", href: links.instagram },
+  { label: "LinkedIn", href: links.linkedin },
+  { label: links.email, href: links.email && "mailto:" + links.email },
+].filter((item) => item.href);

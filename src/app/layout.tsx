@@ -1,59 +1,55 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, JetBrains_Mono } from "next/font/google";
+import { Archivo, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { siteConfig } from "@/content/site";
+import { origin } from "@/lib/origin";
 
-const archivo = Archivo({
+const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo" });
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-archivo",
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jbm",
+  variable: "--font-jakarta",
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: "μLearn GCEK",
-    template: "%s · μLearn GCEK",
-  },
-  description:
-    "μLearn GCEK — the μLearn campus chapter at Government College of Engineering, Kannur. A student community that learns by doing and builds together.",
+  metadataBase: origin ? new URL(origin) : undefined,
+  title: { default: siteConfig.name, template: "%s · " + siteConfig.name },
+  description: siteConfig.description,
   icons: {
-    icon: [{ url: "/assets/favicon.png", type: "image/png", sizes: "32x32" }],
+    icon: { url: "/brand/favicon.png", sizes: "32x32", type: "image/png" },
   },
   openGraph: {
-    title: "μLearn GCEK",
-    description:
-      "The μLearn campus chapter at Government College of Engineering, Kannur — a student community that learns by doing and builds together.",
+    siteName: siteConfig.name,
+    description: siteConfig.description,
     type: "website",
     locale: "en_IN",
-    siteName: "μLearn GCEK",
+    images: origin ? ["/brand/share.png"] : undefined,
   },
+  twitter: { card: "summary_large_image" },
 };
-
-export const viewport: Viewport = {
-  themeColor: "#f6f5ef",
-};
+export const viewport: Viewport = { themeColor: "#f8f7f0" };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang="en" className={`${archivo.variable} ${mono.variable}`}>
-      <body className="flex min-h-screen flex-col bg-paper font-sans text-ink antialiased">
+    <html lang="en" className={archivo.variable + " " + jakarta.variable}>
+      <body className="flex min-h-screen flex-col font-sans antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:border focus:border-brand-300 focus:bg-white focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-brand-700 focus:shadow-lift"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:p-3"
         >
           Skip to content
         </a>
         <Header />
-        <main id="main-content" tabIndex={-1} className="flex-1">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex-1 focus:outline-none"
+        >
           {children}
         </main>
         <Footer />
