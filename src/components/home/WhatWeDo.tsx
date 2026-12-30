@@ -1,38 +1,62 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { whatWeDo } from "@/content/home";
-import { iconMap } from "@/components/home/icons";
+import { initiatives } from "@/content/initiatives";
+import { Blocks } from "../brand/Sketches";
 
 export function WhatWeDo() {
   return (
-    <section id="what-we-do" aria-labelledby="activities-title" className="scroll-mt-24 bg-ink text-paper">
-      <Container className="py-16 sm:py-20 lg:py-24">
-        <div className="flex flex-wrap justify-between gap-2 border-b border-paper/25 pb-4">
-          <p className="journal-kicker text-brand-300">02 / The workshop floor</p>
-          <p className="journal-kicker text-paper/65">μLearn GCEK / In practice</p>
+    <Container className="section-space">
+      <section
+        id="explore"
+        aria-labelledby="activities"
+        className="grid gap-3 md:grid-cols-2 md:gap-8 lg:gap-16"
+      >
+        <div>
+          <h2 id="activities" className="section-title">
+            What we do
+          </h2>
+          <Link
+            className="group mt-7 flex items-center justify-between gap-3 bg-lilac p-5 lg:p-8"
+            href="/initiatives#mbuild"
+          >
+            <div>
+              <h3 className="text-4xl sm:text-5xl">μBuild</h3>
+              <p className="mt-3 max-w-55 text-sm sm:text-base">
+                Take a project from your first sketch to a working version.
+              </p>
+              <span className="text-link mt-3">
+                Explore μBuild <ArrowUpRight aria-hidden />
+              </span>
+            </div>
+            <div className="w-[40%] shrink-0 motion-safe:transition-transform group-hover:-rotate-3 motion-reduce:transform-none">
+              <Blocks />
+            </div>
+          </Link>
         </div>
-        <div className="mt-9 grid gap-10 lg:mt-12 lg:grid-cols-[0.85fr_1.5fr] lg:gap-14 xl:gap-20">
-          <div>
-            <h2 id="activities-title" className="journal-title max-w-md text-4xl font-semibold leading-[1.05] tracking-[-0.045em] sm:text-5xl">Less watching.<br />More making.</h2>
-            <p className="mt-6 max-w-sm leading-relaxed text-paper/75">A question, a small group, a project worth trying. There’s more than one way to learn here.</p>
-          </div>
-          <div className="grid gap-x-8 sm:grid-cols-2 lg:gap-x-7 xl:gap-x-10">
-            {whatWeDo.map((item, index) => {
-              const Icon = iconMap[item.icon];
-              return (
-                <article key={item.title} className="border-t border-paper/25 pb-7 pt-5 sm:pb-8">
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="font-mono text-xs text-paper/65" aria-hidden="true">/ 0{index + 1}</span>
-                    <Icon className="size-5 text-brand-300" strokeWidth={1.5} aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-4 text-xl font-medium tracking-tight">{item.title}</h3>
-                  <p className="mt-3 max-w-lg text-sm leading-relaxed text-paper/75">{item.description}</p>
-                </article>
-              );
-            })}
-          </div>
+        <div className="self-end">
+          {initiatives
+            .filter((item) => item.id !== "mbuild")
+            .map((item) => (
+              <Link
+                key={item.id}
+                href={"/initiatives#" + item.id}
+                className="group flex items-center justify-between gap-2 border-b border-ink/25 py-5 hover:text-brand-700"
+              >
+                <div>
+                  <span className="text-sm text-ink-soft">{item.action}</span>
+                  <h3 className="mt-1 text-[clamp(1.65rem,2.5vw,2.3rem)]">
+                    {item.name}
+                  </h3>
+                </div>
+                <ArrowUpRight
+                  className="size-7 motion-safe:transition-transform motion-safe:group-hover:rotate-45"
+                  aria-hidden
+                />
+              </Link>
+            ))}
         </div>
-        <p className="journal-kicker mt-4 border-t border-paper/25 pt-5 text-paper/65 sm:mt-6">Bring your curiosity. Share what you find.</p>
-      </Container>
-    </section>
+      </section>
+    </Container>
   );
 }
