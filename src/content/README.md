@@ -1,63 +1,51 @@
-# Editing site content
+# Chapter content guide
 
-This folder holds **all the text and data** shown on the site. Components
-under `src/components/` read from here — you should not need to touch them to
-update content. Copy (headlines, descriptions) and data (events, gallery,
-team, links) live together so a future committee member can edit the site
-without learning React.
+Keep unannounced names, photos and invitations outside the public repository and build. Commit only verified information that the chapter has permission to publish.
 
-## What lives where
+## Copy and links
 
-| What you want to change          | File                    | Notes                                                       |
-| -------------------------------- | ----------------------- | ----------------------------------------------------------- |
-| Events (workshops, hackathons…)  | `events.ts`             | Append to the `events` array; images go in `public/images/events/` |
-| Gallery photos                   | `gallery.ts`            | Add to `galleryItems`; images go in `public/images/gallery/<category>/` |
-| Team members & groups            | `team.ts`               | Keep `group` matching a group id; photos in `public/images/team/` |
-| Site name/tagline, navigation     | `site.ts` (`siteConfig`, `navItems`) | Labels + routes                                  |
-| Join URL, email, socials         | `site.ts` (`links`)     | Empty values hide/neutralize those buttons and rows         |
-| Home / About page copy           | `home.ts`, `about.ts`   | Plain text + structured lists                               |
-| Contact channels (rows shown on the Contact page) | `contact.ts` | Built from `links` in `site.ts` — fill those to activate rows |
+Edit `site.ts` for navigation, official URLs, chapter registration (`joinUrl`), community invitation, email, Instagram and LinkedIn. Leave unknown values empty. The Join page links to the wider μLearn platform until a local invitation is configured. Use `home.ts`, `initiatives.ts`, `about.ts` and `contact.ts` for the main copy.
 
-See the comment at the top of each file for the exact shape of an entry —
-every file includes a filled-in example you can copy.
+## Add photographs
 
-## Ground rules
+Use short lowercase filenames separated by hyphens. Keep originals backed up separately. Use a single file for any image referenced from multiple places.
 
-- **Never invent content.** Only add real events, photos, and people. Empty
-  lists render tasteful "coming soon" states — leave them empty rather than
-  adding placeholders.
-- **Images first.** A gallery/event/team entry that references a photo needs
-  the file to exist under `public/images/…` or the page shows a missing image.
-- **Don't invent links.** In `site.ts`, `links.joinUrl` and the socials start
-  empty on purpose; fill them only with real destinations.
+| Material | Path under public/ |
+| --- | --- |
+| Wordmark, favicon and social preview | `brand/` |
+| Homepage artwork | `hero/` |
+| Initiative media | `images/initiatives/<slug>/` |
+| Team photos | `images/team/<year>/portraits/` |
+| Event photos and posters | `images/events/<year>/<slug>/` |
+| Other albums and announcements | `images/gallery/<year>/<slug>/` |
 
-## Keeping the chapter pages current
+Optional helper using Python 3 and Pillow, run at the project root after replacing the paths.
 
-Use the content modules above as the single source of truth. A quick update cycle:
-
-1. **After an event:** add its verified title, date, category, and useful participation details to `events.ts`. Add a real image only when it is available and cleared to publish. Past-dated entries automatically move out of the upcoming list.
-2. **When the committee changes:** archive the outgoing roster as described in `team.ts`, then update the current groups and members. Check the homepage core-team preview as well as the full team page.
-3. **When sharing chapter moments:** add approved, optimized photographs and descriptive alt text to `gallery.ts`; keep announcement artwork identified as artwork rather than presenting it as event photography.
-4. **Before publishing:** verify names, dates, roles, links, image paths, and permissions with the chapter. Remove or update information that is no longer current.
-
-There is intentionally no guessed “last updated” date: freshness comes from checking the actual details, not a timestamp that can go stale.
-
-## Running the site locally
-
-```bash
-npm install
-npm run dev
+```sh
+python3 scripts/prepare-photo.py INPUT.jpg public/images/gallery/YEAR/SLUG/photo-01.webp
 ```
 
-Open http://localhost:3000.
+This corrects orientation, limits the long edge to 1600px, preserves proportions and prints the path and dimensions. Use `--edge 800` for portraits. It refuses to overwrite an image. Add descriptive alt text. Keep poster edges and lettering visible.
 
-## Verifying changes before committing
+## Add an album
 
-```bash
-npx tsc --noEmit   # type errors would break the build
-npm run lint       # style/lint checks
-npm run build      # production build — catches most mistakes
-```
+Append an object to `albums` in `gallery.ts`. Give it a unique stable `slug`, `title`, numeric `year`, `category` and a nonempty `photos` array. Each photo needs `src` starting with `/images/`, `alt`, `width` and `height`. Optional fields are `caption` and CSS `position`. The first image is the cover.
 
-CI runs all three on every push/PR to `main`, so a broken change gets caught
-there too.
+Use Event, Workshop, Campus or Community for photos. Use Announcement for artwork and optionally set `teamYear` to link the published roster. Keep the newest albums first. The homepage shows up to two photo albums. Year filters appear once there are multiple years.
+
+## Add an event
+
+Append to `events` in `events.ts`. Supply `slug`, `title`, `description`, `category` and `start`. Optional fields include `end`, `venue`, a `poster` photo object, HTTPS `registration` and `report` URLs, and `album` containing a published album slug.
+
+Use Indian local time in `YYYY-MM-DD` or `YYYY-MM-DDTHH:mm` format. A date-only end includes the full day. A timed event closes at its exact end time. Without an end, it closes at the end of its start day. Registration disappears after the event. The archive groups by the start year.
+
+## Publish an Execom
+
+1. After approval, copy the structure of `execom/2026.ts` into a new year file. Replace all member and group data. Use stable IDs and match each member’s `group` to a group ID. Set the numeric order per group. Each year can have a different structure.
+2. Add portraits. A member’s `photo` is relative to `/images/team/`, including the year. Use `photoPosition` for a focal point. Omit unavailable portraits to show initials. Add only approved `socials` and optional `domain`. Select up to four member IDs in `featured`.
+3. Import and append the committee in `execom/index.ts`. All registered years are public.
+4. Change `currentYear` when the new team takes office. Check `/team`, `/team/<year>` and the homepage. The calendar never switches committees automatically.
+
+For the original 2026 sources only, `python3 scripts/prepare-team-portraits.py` regenerates the crops and poster WebPs from the preserved JPEGs. Compare the labelled source rows in `.redesign-tools/review/portraits.png`. Retain the contributor-confirmed spelling Mohammed Aaqib.
+
+Run `npm run check:content` and follow the [release checks](../../README.md).
