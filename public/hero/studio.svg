@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 554" fill="none">
+<title>Three students at a workbench with a laptop, a circuit and a sketchbook</title>
+<defs>
+  <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#34204c"/></pattern>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><path d="M1 0v6" stroke="#201e22" stroke-width="1.5"/></pattern>
+</defs>
+<path d="M90 400C15 287 92 124 231 130 320 134 383 6 520 71 673 143 641 304 598 416 537 548 175 512 90 400Z" fill="#e3d8fc"/>
+<path d="M122 385Q38 196 251 145L123 316ZM433 105Q588 35 625 235L543 163Z" fill="url(#dots)" opacity=".45"/>
+<g stroke="#201e22" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+<!-- Pencil loop and paper plane -->
+<path d="M38 213C-6 163 72 96 130 126 173 149 130 183 106 149 78 110 155 63 198 64" stroke-dasharray="7 10" stroke-width="2.6"/>
+<g transform="translate(-19 -5) rotate(-9 235 65)">
+<path d="m170 46 131-21-64 89-16-40-51-28Z" fill="#fffdf6"/>
+<path d="m221 74-10 23 26-13 64-59Z" fill="#201e22"/>
+<path d="m237 114-5-32 69-57Z" fill="#456ff6"/>
+<path d="m211 97 21-15"/>
+</g>
+<!-- Light bulb -->
+<g transform="translate(410 22) rotate(15 40 42)">
+<path d="M29 75C29 57 7 56 9 33 11-6 73-7 72 33 71 53 53 59 53 74Z" fill="#ffda4d"/>
+<path d="M37 73 29 40q-3-10 4-5l7 7 7-8q7-4 4 6l-7 34" stroke-width="2.5"/>
+<path d="M29 73h25v13L47 93H36l-7-7Z" fill="#fffdf6"/>
+<path d="m29 81 26-3m-21 9 17-2M-6 43l-13 3m19-27-13-7M81 15l10-8M83 38l16 3M68 60l12 9"/>
+</g>
+<path d="M607 95c14 21 38 42 57 46-28-5-50 1-68 25 7-30-1-52-21-63 17 6 25 3 32-8Z" fill="#9719cd" transform="rotate(22 610 130) scale(.98)"/>
+<path d="M55 259v-29m-13 14h26M325 52V23m-13 15h26M646 353v-33m-14 16h29"/>
+<path transform="translate(-13 -12)" d="m496 178 16-22-6 21 18-5-21 26 6-21Z" fill="#ffda4d"/>
+<!-- Middle student -->
+<path d="M222 375c1-75 9-129 42-146l54-22 52 5c66 18 88 27 110 156l-258 7Z" fill="#ffd34e"/>
+<path d="M248 323q22-47 11-68m150-14q6 27-5 44m10-7 12 41M264 231c-8-42 27-48 62-38l49 5q48-6 45 34l-57 41-32-1Z" fill="#ffd34e"/>
+<path d="m311 176-2 43 36 44 32-44-5-48Z" fill="#ba714c"/>
+<path d="M310 194q35 50 63 6l-1-34-55 15Z" fill="#201e22"/>
+<path d="M275 124c5-48 84-63 112-4l-4 50c-7 40-25 54-52 51-25-3-42-23-45-49Z" fill="#c17a54"/>
+<path d="M286 176c-33-4-40-23-29-36-23-15-4-49 18-43-1-22 14-29 31-22C320 45 357 57 361 71c21-15 43-3 39 21 34-2 39 36 16 50 3 18-13 31-30 29l-4-46q-11 5-26-10c-10 23-34 22-43 8q-9 20-26 13Z" fill="#201e22"/>
+<path d="M284 152c-26-18-26 32 6 28m93-29c26-26 30 26-2 29" fill="#c17a54"/>
+<path d="M279 161q6 1 6 9m103-2 5-9M301 150q10-6 18-1m32-2q11-4 17 2m-36 8-4 19 9 1" stroke-width="2.6"/>
+<path d="M315 185q18 7 40-1-18 27-40 1Z" fill="white" stroke-width="2.5"/>
+<path d="M314 160v4m42-4v4" stroke-width="6"/>
+<path d="M272 213q34 2 73 51 19-36 51-51M303 252l-6 42m84-40 6 54"/>
+<path d="M274 114q-6 12 6 16m22-36q-14 2-11 13m53-20c-4-14-19-10-22-3m47 10q12-8 19 7" stroke="#fff" stroke-width="2.2"/>
+<!-- Left student, tied hair and glasses -->
+<path d="M98 205C67 216 43 182 60 155c12-23 65-10 61 29 20-31 74-29 95 7 16 26-7 87-39 107-68 46-121-40-79-93Z" fill="#201e22"/>
+<path d="M78 151q-22-20-35 5m41 27q-16 0-27 8m37 17q8-17 24-23" />
+<path d="M89 207q9-19 30-24m-17 28q8-16 22-21" stroke="#ffda4d" stroke-width="5"/>
+<path d="M76 166q-8 10 5 20m29 56q14-3 26-22m-13 35q12-5 19-18" stroke="#fffdf6" stroke-width="2.3"/>
+<path d="M115 306q26-8 25-45l9-39q25 2 48-27c20 8 23 29 24 55l11 17-12 3q1 40-40 32l-13 44-53-29Z" fill="#ffa884"/>
+<path d="M146 240q-10-24-24-8c-11 14 6 37 23 34" fill="#ffa884"/>
+<path d="M131 241q9 1 9 10m40 51-17-10 14 20Z" fill="#201e22"/>
+<circle cx="138" cy="266" r="6" fill="#ffda4d"/>
+<path d="M172 225q10-7 19-4m7 62q8 6 18 1"/>
+<path d="M150 238l23 6m38-2 16-9"/>
+<circle cx="192" cy="247" r="20"/><path d="M219 235q11-8 13 4 0 9-8 13"/>
+<path d="M199 243v5" stroke-width="6"/>
+<path d="M46 447q6-104 45-131l24-15 59 25c45 15 37 75 68 106l-16 23Z" fill="#456ff6"/>
+<path d="M101 312q17 37 71 34l5-20-65-32Z" fill="#fffdf6"/>
+<path d="M116 309q20 18 46 22m-42 39q31-39 65 6l35 58m-146-9q1-39 10-48"/>
+<path d="M68 432q-11-43 21-75l-14 75" fill="url(#hatch)" stroke="none"/>
+<path d="M163 376q22 14 27 57" stroke="#ffeede" stroke-width="5"/>
+<!-- Right student -->
+<path d="M486 284c-25-26-34-69 15-102 51-35 104-4 114 56 6 49 50 46 55 99 7 78-78 95-117 60Z" fill="#201e22"/>
+<path d="M578 198q18 11 18 37m24 49q9 24 28 36m-37-18q7 18 22 28" stroke="#fffdf6" stroke-width="2.4"/>
+<path d="M555 308q-13-14-12-35l15-30q-26-5-39-37-6 24-36 32l-10 22-13 12 12 5q2 34 40 27l-6 26 50 6Z" fill="#dd8e61"/>
+<path d="M549 250c16-32 43-3 17 21l-15 6" fill="#dd8e61"/>
+<path d="m562 261 5-7m-58 63 4-13 14-6Z" fill="#201e22"/>
+<circle cx="558" cy="276" r="7" fill="#ffda4d"/>
+<path d="M487 243q10-6 18 0m-28 42q12 4 19-5"/>
+<path d="M489 254v4" stroke-width="6"/>
+<path d="M510 314q15 6 34-22c47 3 80 44 91 135l-10 28-173-9q21-100 58-132Z" fill="#9719cd"/>
+<path d="M535 306q12 24 42 15m-24-22q10 9 22 8m-31 62q0-24 18-28m-24 22-24 62"/>
+<path d="M528 391q7-26 13-40l-3 59Z" fill="url(#hatch)"/>
+<!-- Work table, hands -->
+<path d="M20 448q86-18 161-21l449 4 58 56q-259 29-657 5Z" fill="#fffdf6"/>
+<path d="M23 494q334 18 652-3m-594 21q90 5 143 4m273-3 125-4"/>
+<path d="m518 445 36-71 61 11c11 20 32 47 16 68-12 18-78 21-133 13l-19 1q-11 0-9-11l-47 2q-7-9 9-15l22-11q16-10 43 4Z" fill="#dd8e61"/>
+<path d="M536 380q7-54 39-50c36 4 49 32 53 62l-17 17Z" fill="#9719cd"/>
+<path d="M537 390q30 16 72 23m-87 30 26-1m-85 9-20 4m16-14-23 10"/>
+<path d="m114 412 66 5 23 13 64-10 48 23-13 26-89-3c-39 10-69 9-83-7Z" fill="#ffa884"/>
+<path d="M98 403q15-65 58-45 25 9 48 53l-56 61q-24-6-50-69Z" fill="#456ff6"/>
+<path d="M146 458q22-37 53-55m-62 43q15-26 53-52" stroke="#fffdf6" stroke-width="5"/>
+<!-- laptop -->
+<path d="M223 320q0-12 12-12l182 6q10 0 8 13l-19 119-155-3Z" fill="#201e22"/>
+<path d="M228 320q-4-8 9-8l173 6q8 0 7 9l-20 116H250Z" fill="#faf8ef"/>
+<path d="m250 440 180 2q8 10-8 12H255q-11 0-12-12Z" fill="#201e22"/>
+<path d="m307 398 8-43m-3 20c-3 20 21 17 24-1l4-18m-4 18q-3 20 10 10" stroke="#9719cd" stroke-width="9"/>
+<path d="m375 330 24 1-4 15-24-1Z" fill="#ffda4d" stroke-width="2.2"/>
+<path d="m379 334-4 4 3 3m12-6 3 3-4 4m-4-8-3 9" stroke-width="1.5"/>
+<path d="M254 428h26m-20-6h11"/>
+<!-- notes, circuit, jumper cables -->
+<path d="m49 475 38-28 52 16-35 28Z" fill="#ffda4d" stroke-width="2.5"/>
+<path d="m72 471 24-8m-15 15 32-11m-20 13 13-5" stroke-width="2"/>
+<path d="m225 477 81-9 31 16-88 9Z" fill="#e3d8fc"/>
+<path d="m243 479 44-5 10 7-41 5Zm77-1 3 3m-87 8 7 6m7 0 5 6m40-35 6 4m4-5 6 4" stroke-width="2"/>
+<path d="M304 482c78 5 103-15 95-28m-102 32c73 26 149-10 151-77" stroke-width="2.8"/>
+<path d="M448 409v-9m-4-4h9M58 364l-28-8m36-9-29-24m49 8-13-25"/>
+<path d="M541 521q16 8 24 2-10 15-7 27-7-15-21-15 9-4 4-14Z" fill="#456ff6"/>
+</g>
+</svg>
